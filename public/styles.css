@@ -8,6 +8,13 @@
   --brown: #38251C;
   --brown-muted: rgba(56, 37, 28, 0.72);
   --border: rgba(56, 37, 28, 0.14);
+  --border-line: 1.5px solid var(--border);
+  --hairline: 1px solid var(--border);
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --space-section: 56px;
+  --space-section-lg: 72px;
   --error: #B42318;
   --font-display: 'Fraunces', Georgia, serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -82,7 +89,7 @@ img {
   justify-content: center;
   min-height: 44px;
   padding: 0 18px;
-  border-radius: 8px;
+  border-radius: var(--radius-sm);
   background: var(--green);
   color: var(--cream);
   font-size: 14px;
@@ -166,7 +173,7 @@ img {
   min-height: 52px;
   padding: 0 26px;
   border: none;
-  border-radius: 10px;
+  border-radius: var(--radius-md);
   background: var(--green);
   color: var(--cream);
   font-family: var(--font-sans);
@@ -235,9 +242,9 @@ img {
 
 /* Waitlist Section */
 .waitlist-section {
-  padding: 56px 0;
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+  padding: var(--space-section) 0;
+  border-top: var(--hairline);
+  border-bottom: var(--hairline);
   background: var(--paper);
 }
 
@@ -300,8 +307,8 @@ img {
 /* Waitlist Form */
 .waitlist-form {
   padding: 28px;
-  border: 1.5px solid var(--border);
-  border-radius: 14px;
+  border: var(--border-line);
+  border-radius: var(--radius-lg);
   background: var(--cream);
 }
 
@@ -345,8 +352,8 @@ img {
   gap: 4px;
   min-height: 82px;
   padding: 14px;
-  border: 1.5px solid var(--border);
-  border-radius: 10px;
+  border: var(--border-line);
+  border-radius: var(--radius-md);
   background: var(--paper);
   cursor: pointer;
   transition: border-color 0.16s ease, background-color 0.16s ease;
@@ -378,8 +385,8 @@ img {
   width: 100%;
   min-height: 48px;
   padding: 12px 14px;
-  border: 1.5px solid var(--border);
-  border-radius: 10px;
+  border: var(--border-line);
+  border-radius: var(--radius-md);
   background: var(--paper);
   color: var(--brown);
   font-family: var(--font-sans);
@@ -419,80 +426,39 @@ img {
   color: var(--error);
 }
 
-/* Jeepney Confirmation Animation */
-.jeep-celebration {
-  margin-top: 20px;
-  padding-top: 18px;
-  border-top: 1px solid var(--border);
-  overflow: hidden;
+/* Slow-Network Skeleton Frames */
+.skeleton-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 16px;
 }
 
-.jeep-celebration[hidden] {
+.skeleton-stack[hidden] {
   display: none;
 }
 
-.jeep-track {
-  position: relative;
-  height: 76px;
-  display: flex;
-  align-items: flex-end;
+.skeleton-frame {
+  height: 16px;
+  border-radius: var(--radius-sm);
+  border: var(--hairline);
+  background: linear-gradient(90deg, var(--cream-deep) 25%, var(--paper) 50%, var(--cream-deep) 75%);
+  background-size: 200% 100%;
+  animation: skeletonPulse 1.3s ease-in-out infinite;
 }
 
-.jeep-road {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 8px;
-  height: 3px;
-  border-radius: 2px;
-  background: linear-gradient(90deg, var(--green) 0%, var(--yellow) 100%);
-  transform-origin: left center;
-  animation: roadDraw 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.skeleton-frame--lg {
+  height: 44px;
+  border-radius: var(--radius-md);
 }
 
-.jeep-runner {
-  position: relative;
-  z-index: 1;
-  width: 86px;
-  height: auto;
-  animation: jeepDriveIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+.skeleton-frame--short {
+  width: 62%;
 }
 
-.jeep-caption {
-  margin: 10px 0 0;
-  font-size: 13.5px;
-  font-weight: 700;
-  color: var(--green);
-  opacity: 0;
-  animation: fadeSlideUp 0.45s ease 0.55s forwards;
-}
-
-@keyframes jeepDriveIn {
-  0% {
-    opacity: 0;
-    transform: translateX(-60px) scale(0.92);
-  }
-  65% {
-    opacity: 1;
-    transform: translateX(calc(50% + 90px)) translateY(-3px) rotate(-1.5deg);
-  }
-  85% {
-    transform: translateX(calc(50% + 82px)) translateY(0) rotate(0.5deg);
-  }
-  100% {
-    opacity: 1;
-    transform: translateX(calc(50% + 84px)) translateY(0) rotate(0deg);
-  }
-}
-
-@keyframes roadDraw {
-  from { transform: scaleX(0); }
-  to { transform: scaleX(1); }
-}
-
-@keyframes fadeSlideUp {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+@keyframes skeletonPulse {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
 }
 
 /* Features Section */
@@ -683,11 +649,8 @@ img {
   .mascot-img,
   .btn-primary,
   .header-cta,
-  .jeep-runner,
-  .jeep-road,
-  .jeep-caption {
+  .skeleton-frame {
     transition: none;
     animation: none;
-    opacity: 1;
   }
 }
