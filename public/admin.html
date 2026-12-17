@@ -71,6 +71,9 @@
       font-size: 13.5px;
       font-weight: 700;
       cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
     }
     .btn-ghost.is-active {
       border-color: var(--green);
@@ -142,7 +145,7 @@
           <label for="adminPass" class="field-label">Owner Password</label>
           <input id="adminPass" type="password" class="text-input" required autocomplete="current-password">
         </div>
-        <button type="submit" class="btn-primary submit-btn">Unlock Dashboard</button>
+        <button type="submit" id="loginBtn" class="btn-primary submit-btn">Unlock Dashboard</button>
         <div id="loginError" class="form-feedback is-error" hidden></div>
       </form>
     </div>
@@ -197,23 +200,16 @@
       const loginView = document.getElementById('loginView');
       const dashView = document.getElementById('dashView');
       const loginForm = document.getElementById('loginForm');
+      const loginBtn = document.getElementById('loginBtn');
       const loginError = document.getElementById('loginError');
       const tableBody = document.getElementById('tableBody');
       let currentRole = 'all';
       let cachedRows = [];
 
-      function getToken() {
-        return sessionStorage.getItem('sakay_owner_token') || '';
-      }
-
-      async function loadData(token) {
+      async function loadData() {
         const query = currentRole === 'all' ? '' : '?role=' + encodeURIComponent(currentRole);
-        const res = await fetch('/api/admin/waitlist' + query, {
-          headers: { Authorization: 'Bearer ' + token },
-        });
-        if (!res.ok) {
-          throw new Error('Invalid password');
-        }
+        const res = await fetch('/api/admin/waitlist' + query, { credentials: 'same-origin' });
+        if (!res.ok) throw new Error('Unauthorized');
         const data = await res.json();
         document.getElementById('countTotal').textContent = data.counts.total;
         document.getElementById('countCommuters').textContent = data.counts.commuters;
@@ -248,15 +244,30 @@
       loginForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         loginError.hidden = true;
+        loginBtn.disabled = true;
         const pass = document.getElementById('adminPass').value;
         try {
-          await loadData(pass);
-          sessionStorage.setItem('sakay_owner_token', pass);
+          const res = await fetch('/api/admin/waitlist', {
+            method: 'POST',
+            credentials: 'same-origin',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ password: pass }),
+          });
+          const out = await res.json();
+          if (!res.ok) {
+            loginError.textContent = out.error || 'Incorrect owner password.';
+            loginError.hidden = false;
+            return;
+          }
+          document.getElementById('adminPass').value = '';
+          await loadData();
           loginView.hidden = true;
           dashView.hidden = false;
         } catch {
-          loginError.textContent = 'Incorrect owner password.';
+          loginError.textContent = 'Unable to sign in right now.';
           loginError.hidden = false;
+        } finally {
+          loginBtn.disabled = false;
         }
       });
 
@@ -265,17 +276,21 @@
           document.querySelectorAll('[data-role]').forEach((b) => b.classList.remove('is-active'));
           btn.classList.add('is-active');
           currentRole = btn.dataset.role;
-          await loadData(getToken());
+          await loadData();
         });
       });
 
-      document.getElementById('refreshBtn').addEventListener('click', () => loadData(getToken()));
+      document.getElementById('refreshBtn').addEventListener('click', loadData);
 
-      document.getElementById('logoutBtn').addEventListener('click', () => {
-        sessionStorage.removeItem('sakay_owner_token');
+      document.getElementById('logoutBtn').addEventListener('click', async () => {
+        await fetch('/api/admin/waitlist', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action: 'logout' }),
+        });
         dashView.hidden = true;
         loginView.hidden = false;
-        document.getElementById('adminPass').value = '';
       });
 
       tableBody.addEventListener('click', async (e) => {
@@ -284,9 +299,9 @@
         if (!confirm('Remove this waitlist entry?')) return;
         await fetch('/api/admin/waitlist?id=' + encodeURIComponent(id), {
           method: 'DELETE',
-          headers: { Authorization: 'Bearer ' + getToken() },
+          credentials: 'same-origin',
         });
-        await loadData(getToken());
+        await loadData();
       });
 
       document.getElementById('exportCsvBtn').addEventListener('click', () => {
@@ -307,13 +322,11 @@
         URL.revokeObjectURL(url);
       });
 
-      const saved = getToken();
-      if (saved) {
-        loadData(saved).then(() => {
-          loginView.hidden = true;
-          dashView.hidden = false;
-        }).catch(() => sessionStorage.removeItem('sakay_owner_token'));
-      }
+      // Check existing HttpOnly session on load
+      loadData().then(() => {
+        loginView.hidden = true;
+        dashView.hidden = false;
+      }).catch(() => {});
     })();
   </script>
 </body>
