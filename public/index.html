@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SAKAY — Early Access Waitlist (Lipa City)</title>
+  <meta name="description" content="SAKAY is coming to Lipa City, Batangas. Join the Early Access waitlist as a Commuter or Driver. Early testing starts December 29, 2026.">
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" aria-label="SAKAY Home">
+        <img src="/assets/sakay-logo.svg" alt="SAKAY" class="brand-logo">
+      </a>
+      <div class="header-meta">
+        <span class="header-date">LIPA AREAS ONLY · DEC 29, 2026</span>
+        <a href="#waitlist" class="header-cta">Join Waitlist</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            Early Access · Lipa City, Batangas
+          </p>
+          <h1 class="hero-title">
+            SAKAY is coming <span>to Lipa.</span>
+          </h1>
+          <p class="hero-lead">
+            A Filipino commute app built for everyday jeepney, tricycle, and bus rides around Lipa. Be among the first commuters and drivers to try SAKAY when early testing opens.
+          </p>
+          <div class="hero-actions">
+            <a href="#waitlist" class="btn-primary">Join the Waitlist</a>
+            <span class="hero-note">Early testing starts December 29, 2026</span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="mascot-stage">
+            <div class="mascot-sun" aria-hidden="true"></div>
+            <img src="/assets/sakay-mascot.png" alt="SAKAY Jeepney Mascot" class="mascot-img" width="440" height="336">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="waitlist" class="waitlist-section">
+      <div class="container waitlist-grid">
+        <div>
+          <p class="section-kicker">Early Access Sign-Up</p>
+          <h2 class="section-title">Reserve your spot for December 29.</h2>
+          <p class="section-copy">
+            Choose whether you are joining as a <strong>Commuter</strong> or a <strong>Driver</strong> so we can send you the right early-access app build for your phone.
+          </p>
+          <ul class="fact-list">
+            <li><strong>Testing Area</strong><span>Lipa City, Batangas only</span></li>
+            <li><strong>Start Date</strong><span>December 29, 2026</span></li>
+            <li><strong>Who Can Join</strong><span>Commuters &amp; Drivers</span></li>
+          </ul>
+        </div>
+
+        <form id="waitlistForm" class="waitlist-form" novalidate>
+          <div class="field-group">
+            <span class="field-label">I am joining as a:</span>
+            <div class="role-grid">
+              <label class="role-option">
+                <input type="radio" name="role" value="commuter" checked>
+                <span class="role-card">
+                  <strong>Commuter</strong>
+                  <span>Daily passenger, student, or worker in Lipa</span>
+                </span>
+              </label>
+              <label class="role-option">
+                <input type="radio" name="role" value="driver">
+                <span class="role-card">
+                  <strong>Driver</strong>
+                  <span>Jeepney, tricycle, or bus driver in Lipa</span>
+                </span>
+              </label>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="fullName" class="field-label">Full Name</label>
+            <input id="fullName" name="fullName" type="text" class="text-input" placeholder="e.g. Juan Dela Cruz" autocomplete="name" required>
+          </div>
+
+          <div class="field-group">
+            <label for="email" class="field-label">Email Address</label>
+            <input id="email" name="email" type="email" class="text-input" placeholder="you@example.com" autocomplete="email" required>
+            <p class="field-hint">We only use your email to send your Early Access invite.</p>
+          </div>
+
+          <div class="field-group">
+            <label for="areaOrRoute" id="areaLabel" class="field-label">Barangay / Area in Lipa (Optional)</label>
+            <input id="areaOrRoute" name="areaOrRoute" type="text" class="text-input" placeholder="e.g. Poblacion, Marawoy, Sabang, SM Lipa">
+          </div>
+
+          <button type="submit" id="submitBtn" class="btn-primary submit-btn">
+            Join the Waitlist
+          </button>
+
+          <div id="formFeedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+        </form>
+      </div>
+    </section>
+
+    <section class="steps-section">
+      <div class="container">
+        <p class="section-kicker">How Early Access Works</p>
+        <h2 class="section-title">Simple steps from sign-up to your first ride.</h2>
+        <ol class="steps-list">
+          <li class="step-row">
+            <span class="step-num">01</span>
+            <div>
+              <h3>Pick Commuter or Driver</h3>
+              <p>Drivers and commuters use separate tools inside SAKAY, so your choice tells us which early-access invite to send you.</p>
+            </div>
+          </li>
+          <li class="step-row">
+            <span class="step-num">02</span>
+            <div>
+              <h3>Early Testing Opens December 29, 2026</h3>
+              <p>Our initial testing phase is focused on Lipa City areas only so routes and TODA info stay accurate.</p>
+            </div>
+          </li>
+          <li class="step-row">
+            <span class="step-num">03</span>
+            <div>
+              <h3>Check Your Inbox</h3>
+              <p>Once testing opens, we will email your download and access instructions directly.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <img src="/assets/sakay-logo.svg" alt="SAKAY" class="footer-logo">
+      <span>SAKAY · Lipa City, Batangas · Early Testing Starts December 29, 2026</span>
+      <a href="/admin" class="owner-link">Owner</a>
+    </div>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>

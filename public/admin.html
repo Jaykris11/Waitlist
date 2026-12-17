@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>SAKAY — Owner Waitlist Dashboard</title>
+  <link rel="icon" type="image/png" href="/assets/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <style>
+    .admin-main { padding: 40px 0 72px; }
+    .login-box {
+      max-width: 420px;
+      margin: 36px auto;
+      padding: 32px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      background: var(--paper);
+    }
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+      margin: 24px 0;
+    }
+    .stat-box {
+      padding: 20px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: var(--paper);
+    }
+    .stat-box span {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--brown-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .stat-box strong {
+      display: block;
+      margin-top: 6px;
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      color: var(--green);
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 24px 0 16px;
+    }
+    .filter-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-ghost {
+      min-height: 40px;
+      padding: 0 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 8px;
+      background: var(--paper);
+      color: var(--brown);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-ghost.is-active {
+      border-color: var(--green);
+      background: var(--green);
+      color: var(--cream);
+    }
+    .table-wrap {
+      overflow-x: auto;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      background: var(--paper);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 13px 16px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+    th {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brown-muted);
+      background: var(--cream);
+    }
+    tr:last-child td { border-bottom: none; }
+    .role-tag {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+    .role-tag.commuter { background: rgba(23, 107, 69, 0.12); color: var(--green-dark); }
+    .role-tag.driver { background: rgba(244, 179, 35, 0.28); color: var(--brown); }
+    .del-btn {
+      border: none;
+      background: none;
+      color: var(--error);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" aria-label="SAKAY Home">
+        <img src="/assets/sakay-logo.svg" alt="SAKAY" class="brand-logo">
+      </a>
+      <a href="/" class="btn-ghost">Back to Waitlist</a>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <div id="loginView" class="login-box">
+      <p class="section-kicker">Owner Only</p>
+      <h1 class="section-title" style="font-size: 1.7rem;">Waitlist Dashboard</h1>
+      <p class="section-copy" style="font-size: 14px;">Enter your owner password to view total sign-ups and Commuter / Driver details.</p>
+      <form id="loginForm">
+        <div class="field-group">
+          <label for="adminPass" class="field-label">Owner Password</label>
+          <input id="adminPass" type="password" class="text-input" required autocomplete="current-password">
+        </div>
+        <button type="submit" class="btn-primary submit-btn">Unlock Dashboard</button>
+        <div id="loginError" class="form-feedback is-error" hidden></div>
+      </form>
+    </div>
+
+    <div id="dashView" hidden>
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
+        <div>
+          <p class="section-kicker">Private Owner View</p>
+          <h1 class="section-title" style="margin-bottom:0;">SAKAY Lipa Waitlist</h1>
+        </div>
+        <button id="logoutBtn" class="btn-ghost" type="button">Lock</button>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat-box"><span>Total Waitlisted</span><strong id="countTotal">0</strong></div>
+        <div class="stat-box"><span>Commuters</span><strong id="countCommuters">0</strong></div>
+        <div class="stat-box"><span>Drivers</span><strong id="countDrivers">0</strong></div>
+      </div>
+
+      <div class="toolbar">
+        <div class="filter-group">
+          <button class="btn-ghost is-active" data-role="all" type="button">All</button>
+          <button class="btn-ghost" data-role="commuter" type="button">Commuters</button>
+          <button class="btn-ghost" data-role="driver" type="button">Drivers</button>
+        </div>
+        <div class="filter-group">
+          <button id="refreshBtn" class="btn-ghost" type="button">Refresh</button>
+          <button id="exportCsvBtn" class="btn-ghost" type="button">Export CSV</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Name</th>
+              <th>Email</th>
+              <th>Role</th>
+              <th>Area / Route</th>
+              <th>Joined</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="tableBody"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      const loginView = document.getElementById('loginView');
+      const dashView = document.getElementById('dashView');
+      const loginForm = document.getElementById('loginForm');
+      const loginError = document.getElementById('loginError');
+      const tableBody = document.getElementById('tableBody');
+      let currentRole = 'all';
+      let cachedRows = [];
+
+      function getToken() {
+        return sessionStorage.getItem('sakay_owner_token') || '';
+      }
+
+      async function loadData(token) {
+        const query = currentRole === 'all' ? '' : '?role=' + encodeURIComponent(currentRole);
+        const res = await fetch('/api/admin/waitlist' + query, {
+          headers: { Authorization: 'Bearer ' + token },
+        });
+        if (!res.ok) {
+          throw new Error('Invalid password');
+        }
+        const data = await res.json();
+        document.getElementById('countTotal').textContent = data.counts.total;
+        document.getElementById('countCommuters').textContent = data.counts.commuters;
+        document.getElementById('countDrivers').textContent = data.counts.drivers;
+        cachedRows = data.signups || [];
+        renderRows(cachedRows);
+      }
+
+      function escapeHtml(s) {
+        return String(s || '').replace(/[&<>"']/g, (c) => ({
+          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+        }[c]));
+      }
+
+      function renderRows(rows) {
+        if (!rows.length) {
+          tableBody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:28px; color:var(--brown-muted);">No sign-ups yet for this filter.</td></tr>';
+          return;
+        }
+        tableBody.innerHTML = rows.map((r) => `
+          <tr>
+            <td><strong>${escapeHtml(r.full_name)}</strong></td>
+            <td>${escapeHtml(r.email)}</td>
+            <td><span class="role-tag ${escapeHtml(r.role)}">${escapeHtml(r.role)}</span></td>
+            <td>${escapeHtml(r.area_or_route || '—')}</td>
+            <td>${new Date(r.created_at).toLocaleDateString()}</td>
+            <td><button class="del-btn" data-id="${r.id}" type="button">Remove</button></td>
+          </tr>
+        `).join('');
+      }
+
+      loginForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        loginError.hidden = true;
+        const pass = document.getElementById('adminPass').value;
+        try {
+          await loadData(pass);
+          sessionStorage.setItem('sakay_owner_token', pass);
+          loginView.hidden = true;
+          dashView.hidden = false;
+        } catch {
+          loginError.textContent = 'Incorrect owner password.';
+          loginError.hidden = false;
+        }
+      });
+
+      document.querySelectorAll('[data-role]').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          document.querySelectorAll('[data-role]').forEach((b) => b.classList.remove('is-active'));
+          btn.classList.add('is-active');
+          currentRole = btn.dataset.role;
+          await loadData(getToken());
+        });
+      });
+
+      document.getElementById('refreshBtn').addEventListener('click', () => loadData(getToken()));
+
+      document.getElementById('logoutBtn').addEventListener('click', () => {
+        sessionStorage.removeItem('sakay_owner_token');
+        dashView.hidden = true;
+        loginView.hidden = false;
+        document.getElementById('adminPass').value = '';
+      });
+
+      tableBody.addEventListener('click', async (e) => {
+        if (!e.target.classList.contains('del-btn')) return;
+        const id = e.target.dataset.id;
+        if (!confirm('Remove this waitlist entry?')) return;
+        await fetch('/api/admin/waitlist?id=' + encodeURIComponent(id), {
+          method: 'DELETE',
+          headers: { Authorization: 'Bearer ' + getToken() },
+        });
+        await loadData(getToken());
+      });
+
+      document.getElementById('exportCsvBtn').addEventListener('click', () => {
+        const header = ['Name', 'Email', 'Role', 'AreaOrRoute', 'Joined'];
+        const lines = [header.join(',')].concat(
+          cachedRows.map((r) =>
+            [r.full_name, r.email, r.role, r.area_or_route || '', r.created_at]
+              .map((v) => '"' + String(v).replace(/"/g, '""') + '"')
+              .join(',')
+          )
+        );
+        const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'sakay-waitlist-' + currentRole + '.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      const saved = getToken();
+      if (saved) {
+        loadData(saved).then(() => {
+          loginView.hidden = true;
+          dashView.hidden = false;
+        }).catch(() => sessionStorage.removeItem('sakay_owner_token'));
+      }
+    })();
+  </script>
+</body>
+</html>
