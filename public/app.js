@@ -2,6 +2,8 @@
   const form = document.getElementById('waitlistForm');
   const submitBtn = document.getElementById('submitBtn');
   const feedback = document.getElementById('formFeedback');
+  const jeepCelebration = document.getElementById('jeepCelebration');
+  const jeepCaption = document.getElementById('jeepCaption');
   const areaLabel = document.getElementById('areaLabel');
   const areaInput = document.getElementById('areaOrRoute');
   const roleInputs = document.querySelectorAll('input[name="role"]');
@@ -29,6 +31,7 @@
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     feedback.hidden = true;
+    jeepCelebration.hidden = true;
 
     const fullName = document.getElementById('fullName').value.trim();
     const email = document.getElementById('email').value.trim();
@@ -63,6 +66,14 @@
         showFeedback(data.error || 'Could not submit right now. Please try again.', true);
       } else {
         showFeedback(data.message, false);
+        jeepCaption.textContent =
+          role === 'driver'
+            ? 'Biyaheng Lipa starts December 29, 2026!'
+            : 'Kita-kits sa Lipa this December 29, 2026!';
+        // Re-trigger clean CSS animation on each successful submission
+        jeepCelebration.hidden = true;
+        void jeepCelebration.offsetWidth;
+        jeepCelebration.hidden = false;
         if (!data.alreadyJoined) {
           form.reset();
           updateContextualField('commuter');

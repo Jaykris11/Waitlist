@@ -116,13 +116,11 @@ img {
   align-items: center;
   gap: 8px;
   margin: 0 0 16px;
-  padding: 6px 12px;
-  border-radius: 6px;
-  background: rgba(244, 179, 35, 0.24);
-  color: var(--brown);
+  padding: 0;
+  color: var(--green);
   font-size: 13px;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
@@ -401,8 +399,8 @@ img {
 
 .form-feedback {
   margin-top: 16px;
-  padding: 14px 16px;
-  border-radius: 10px;
+  padding: 4px 0 4px 14px;
+  border-left: 3px solid transparent;
   font-size: 14.5px;
   font-weight: 600;
 }
@@ -412,15 +410,89 @@ img {
 }
 
 .form-feedback.is-success {
-  border: 1px solid rgba(23, 107, 69, 0.35);
-  background: rgba(23, 107, 69, 0.1);
+  border-left-color: var(--green);
   color: var(--green-dark);
 }
 
 .form-feedback.is-error {
-  border: 1px solid rgba(180, 35, 24, 0.35);
-  background: rgba(180, 35, 24, 0.08);
+  border-left-color: var(--error);
   color: var(--error);
+}
+
+/* Jeepney Confirmation Animation */
+.jeep-celebration {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.jeep-celebration[hidden] {
+  display: none;
+}
+
+.jeep-track {
+  position: relative;
+  height: 76px;
+  display: flex;
+  align-items: flex-end;
+}
+
+.jeep-road {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  height: 3px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, var(--green) 0%, var(--yellow) 100%);
+  transform-origin: left center;
+  animation: roadDraw 0.65s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.jeep-runner {
+  position: relative;
+  z-index: 1;
+  width: 86px;
+  height: auto;
+  animation: jeepDriveIn 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.jeep-caption {
+  margin: 10px 0 0;
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--green);
+  opacity: 0;
+  animation: fadeSlideUp 0.45s ease 0.55s forwards;
+}
+
+@keyframes jeepDriveIn {
+  0% {
+    opacity: 0;
+    transform: translateX(-60px) scale(0.92);
+  }
+  65% {
+    opacity: 1;
+    transform: translateX(calc(50% + 90px)) translateY(-3px) rotate(-1.5deg);
+  }
+  85% {
+    transform: translateX(calc(50% + 82px)) translateY(0) rotate(0.5deg);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(calc(50% + 84px)) translateY(0) rotate(0deg);
+  }
+}
+
+@keyframes roadDraw {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* Features Section */
@@ -451,23 +523,20 @@ img {
 
 .role-badge {
   display: inline-block;
-  padding: 4px 10px;
-  border-radius: 6px;
+  padding: 0;
   font-family: var(--font-sans);
   font-size: 12px;
   font-weight: 800;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
 .role-badge--commuter {
-  background: rgba(23, 107, 69, 0.12);
-  color: var(--green-dark);
+  color: var(--green);
 }
 
 .role-badge--driver {
-  background: rgba(244, 179, 35, 0.28);
-  color: var(--brown);
+  color: var(--brown-muted);
 }
 
 .feature-dl {
@@ -613,7 +682,12 @@ img {
   }
   .mascot-img,
   .btn-primary,
-  .header-cta {
+  .header-cta,
+  .jeep-runner,
+  .jeep-road,
+  .jeep-caption {
     transition: none;
+    animation: none;
+    opacity: 1;
   }
 }
