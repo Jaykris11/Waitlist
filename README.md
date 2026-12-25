@@ -13,3 +13,6 @@ Sign-up site for drivers and commuters in Lipa City and Ibaan who want the early
 
 ## Posters
 `posters/build.py` draws them from the app's own logo files and `posters/render.sh` turns them into pictures in `posters/options`. If the site's address changes, change `SITE` in `build.py` and draw them again: the QR codes contain the address.
+
+## Install page and poster
+The QR code on `posters/install/*.png` opens `/get`, which shows the right button for iPhone or Android. Until the app can be installed it offers the waitlist. When it can, put the two addresses at the top of `public/get.js`; the printed posters stay valid. `posters/scene.js` is the 3D picture, `posters/install.py` adds the words. Use `install-early-release.png` until both phones can install, then `install-app.png`.

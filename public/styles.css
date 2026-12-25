@@ -117,7 +117,7 @@ footer, .done { background: var(--navy); color: #fff; }
 .road { padding-top: 64px; border-bottom: 8px solid var(--ink); overflow: hidden; }
 .road img { width: min(64vw, 380px); margin: 0 auto -1px; }
 .foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 24px; padding-bottom: 30px; }
-.foot a, .done a { color: #fff; font-weight: 600; }
+.foot a, .done a:not(.btn) { color: #fff; font-weight: 600; }
 
 /* after signing up */
 .done { min-height: 100vh; display: flex; flex-direction: column; }

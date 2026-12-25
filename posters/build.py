@@ -181,7 +181,8 @@ def jam():
 
 POSTERS = [("1-looking-for-drivers", looking), ("2-chat", chat), ("3-one-tap", tap), ("4-drivers-first", paper), ("5-routes", routes), ("6-signboards", boards), ("7-driver-commuter", both), ("8-traffic", jam)]
 faces = "".join(f'@font-face{{font-family:{k};src:url({(FONTS / (v + ".ttf")).as_uri()})}}' for k, v in FILES.items())
+if __name__ != "__main__": POSTERS = []  # install.py only borrows the tools
 OUT.mkdir(parents=True, exist_ok=True)
 for n, make in POSTERS:
     (OUT / f"{n}.html").write_text(f'<!DOCTYPE html><meta charset="utf-8"><style>{faces}@page{{size:1080px 1350px;margin:0}}body{{margin:0}}svg{{display:block}}</style><svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1350" viewBox="0 0 1080 1350">{make()}</svg>', encoding="utf-8")
-print(len(POSTERS), "posters")
+if POSTERS: print(len(POSTERS), "posters")
