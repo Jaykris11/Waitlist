@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Komyut</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0B2265">
+  <meta name="apple-mobile-web-app-title" content="Komyut">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="/app/app.webmanifest">
+  <link rel="apple-touch-icon" href="/app/icon-180.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="stylesheet" href="/app/app.css">
+</head>
+<body>
+  <iframe id="map" src="/app/map" title="Map of Lipa and Ibaan"></iframe>
+  <header>
+    <button type="button" id="search" class="search"><img src="/app/komyut_mark.svg" alt=""><span><b id="where">Where are you?</b><small id="whereSub">Choose a place to see arrival times</small></span><img src="/app/ic_search.svg" alt=""></button>
+    <p class="demo">Demo: sample vehicles and traffic, not live</p>
+  </header>
+  <div class="round">
+    <button type="button" id="traffic" aria-pressed="true" aria-label="Show traffic"><img src="/app/ic_traffic_on.svg" alt=""></button>
+    <button type="button" id="locate" aria-label="Show where I am"><img src="/app/ic_locate.svg" alt=""></button>
+  </div>
+  <section class="sheet" id="sheet" aria-live="polite">
+    <div id="home">
+      <button type="button" class="jam" id="jam"><i id="jamBar"></i><span><b id="jamText"></b><small id="jamSub"></small></span></button>
+      <div class="chips" id="chips"><button type="button" data-t="ALL">All</button><button type="button" data-t="JEEPNEY">Jeepneys</button><button type="button" data-t="TRICYCLE">Tricycles</button><button type="button" data-t="BUS">Buses</button></div>
+      <a class="join" href="/#waitlist">Join the waitlist for the real one</a>
+    </div>
+    <div id="car" hidden>
+      <div class="carTop"><img id="carPic" alt="" width="640" height="384"><span><b id="carName"></b><small id="carRoute"></small></span><button type="button" id="closeCar" aria-label="Close"><img src="/app/ic_close.svg" alt=""></button></div>
+      <p class="eta" id="eta"></p>
+      <button type="button" class="main" id="follow">Follow this ride</button>
+    </div>
+  </section>
+  <dialog id="places"><div class="dTop"><h1>Where are you?</h1><button type="button" id="closePlaces" aria-label="Close"><img src="/app/ic_close.svg" alt=""></button></div><div id="placeList"></div></dialog>
+  <p id="toast" role="status" hidden></p>
+  <script src="/app/app.js"></script>
+</body>
+</html>

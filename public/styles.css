@@ -124,6 +124,10 @@ footer, .done { background: var(--navy); color: #fff; }
 .done main { flex: 1; display: flex; flex-direction: column; justify-content: center; padding-top: 40px; }
 .done h1 { font-size: clamp(3.6rem, 11vw, 8rem); }
 .done .lead { margin: 22px 0 28px; }
+.steps { margin: 0 0 28px; padding-left: 1.3em; font-size: 1.25rem; font-weight: 600; }
+.steps li { padding: 7px 0 7px 6px; }
+.steps svg { width: 26px; height: 26px; vertical-align: -6px; }
+.fine { margin-top: 24px; max-width: 46ch; }
 .share { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 22px; }
 .share input { flex: 1 1 240px; max-width: 380px; min-height: 56px; padding: 0 22px; border: 2px solid #fff; border-radius: 28px; background: transparent; color: #fff; font: 600 17px var(--sans); }
 .done .road img { margin-right: 6vw; animation: arrive 1.1s cubic-bezier(.16, .8, .3, 1) both; }

@@ -1,0 +1,36 @@
+@font-face { font-family: Gabarito; font-weight: 800; src: url(/fonts/Gabarito-ExtraBold.woff2); }
+@font-face { font-family: Barlow; font-weight: 500; src: url(/fonts/Barlow-Medium.woff2); }
+@font-face { font-family: Barlow; font-weight: 600; src: url(/fonts/Barlow-SemiBold.woff2); }
+@font-face { font-family: Barlow; font-weight: 700; src: url(/fonts/Barlow-Bold.woff2); }
+:root { --navy: #0B2265; --ink: #0A0A0A; --muted: #555B69; --tint: #E8EBF3; --shadow: 0 4px 18px rgba(10,10,10,.16); }
+* { box-sizing: border-box; margin: 0; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; overflow: hidden; background: #EEF0F3; font: 600 16px/1.25 Barlow, system-ui, sans-serif; color: var(--ink); }
+[hidden] { display: none !important; }
+button { border: 0; background: none; font: inherit; color: inherit; cursor: pointer; padding: 0; text-align: left; }
+:focus-visible { outline: 3px solid var(--navy); outline-offset: 2px; }
+small { display: block; font-size: 14px; font-weight: 500; color: var(--muted); }
+#map { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+header { position: fixed; top: calc(env(safe-area-inset-top) + 10px); left: 12px; right: 12px; max-width: 520px; margin: auto; }
+.search { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 60px; padding: 8px 16px 8px 12px; border-radius: 18px; background: #fff; box-shadow: var(--shadow); }
+.search span { flex: 1; } .search b { font-size: 17px; }
+.search img { width: 42px; } .search img:last-child { width: 25px; }
+.demo { width: max-content; margin-top: 8px; padding: 6px 13px; border-radius: 15px; background: var(--ink); color: #fff; font-size: 14px; }
+.round { position: fixed; right: 12px; bottom: calc(env(safe-area-inset-bottom) + 210px); display: grid; gap: 10px; }
+.round button { width: 50px; height: 50px; border-radius: 25px; background: #fff; box-shadow: var(--shadow); display: grid; place-items: center; }
+.round button[aria-pressed=true] { background: var(--tint); }
+.round img { width: 27px; }
+.sheet { position: fixed; left: 0; right: 0; bottom: 0; max-width: 544px; margin: auto; padding: 18px 16px calc(env(safe-area-inset-bottom) + 14px); border-radius: 26px 26px 0 0; background: #fff; box-shadow: var(--shadow); }
+.jam { display: flex; gap: 12px; width: 100%; } .jam i { width: 8px; border-radius: 4px; } .jam b { font-size: 19px; font-weight: 700; }
+.chips { display: flex; gap: 7px; margin: 14px 0; }
+.chips button { flex: 1; min-height: 44px; border-radius: 22px; background: #F3F5FA; text-align: center; font-size: 15px; }
+.chips [aria-pressed=true] { background: var(--navy); color: #fff; }
+.join { display: block; padding: 8px; text-align: center; color: var(--navy); text-underline-offset: 4px; }
+.carTop { display: flex; align-items: center; gap: 12px; } .carTop > span { flex: 1; } .carTop b { font-size: 19px; font-weight: 700; } #carPic { width: 92px; height: auto; }
+.carTop button, .dTop button { width: 44px; height: 44px; display: grid; place-items: center; } .carTop button img, .dTop button img { width: 24px; }
+.eta { margin: 12px 0; font-size: 18px; }
+.main { width: 100%; min-height: 54px; border-radius: 27px; background: var(--navy); color: #fff; font-weight: 700; font-size: 17px; text-align: center; }
+dialog { position: fixed; inset: auto 0 0; width: 100%; max-width: 544px; max-height: 80%; margin: 0 auto; padding: 18px 16px calc(env(safe-area-inset-bottom) + 14px); border: 0; border-radius: 26px 26px 0 0; }
+dialog::backdrop { background: rgba(10,10,10,.4); }
+.dTop { display: flex; align-items: center; justify-content: space-between; } h1 { font: 800 28px Gabarito, sans-serif; letter-spacing: -.02em; }
+#placeList button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; border-bottom: 1px solid var(--tint); font-size: 17px; } #placeList img { width: 24px; }
+#toast { position: fixed; left: 16px; right: 16px; bottom: calc(env(safe-area-inset-bottom) + 220px); max-width: 380px; margin: auto; padding: 12px 18px; border-radius: 16px; background: var(--ink); color: #fff; text-align: center; }
