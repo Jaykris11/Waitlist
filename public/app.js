@@ -2,20 +2,35 @@
   const form = document.getElementById('waitlistForm');
   const submitBtn = document.getElementById('submitBtn');
   const feedback = document.getElementById('formFeedback');
-  const loadingSkeleton = document.getElementById('loadingSkeleton');
   const areaLabel = document.getElementById('areaLabel');
   const areaInput = document.getElementById('areaOrRoute');
   const roleInputs = document.querySelectorAll('input[name="role"]');
 
   function updateContextualField(role) {
-    if (role === 'driver') {
-      areaLabel.textContent = 'Vehicle & Route / TODA (Optional)';
-      areaInput.placeholder = 'e.g. Jeepney – SM Lipa to Public Market';
-    } else {
-      areaLabel.textContent = 'Barangay / Area in Lipa (Optional)';
-      areaInput.placeholder = 'e.g. Poblacion, Marawoy, Sabang, SM Lipa';
-    }
+    const driver = role === 'driver';
+    areaLabel.textContent = driver ? 'Your vehicle and route (optional)' : 'Where you usually ride (optional)';
+    areaInput.placeholder = driver ? 'Jeepney, SM City Lipa – Robinsons Lipa' : 'Sabang to SM City Lipa';
   }
+
+  function pickRole(role) {
+    const input = document.querySelector(`input[name="role"][value="${role}"]`);
+    if (!input) return;
+    input.checked = true;
+    updateContextualField(role);
+  }
+
+  // posters can link straight to a role: /?role=driver#waitlist
+  const wanted = new URLSearchParams(window.location.search).get('role');
+  if (wanted === 'driver' || wanted === 'commuter') pickRole(wanted);
+  document.querySelectorAll('[data-pick]').forEach((a) => a.addEventListener('click', () => pickRole(a.dataset.pick)));
+
+  document.getElementById('boards').addEventListener('click', (e) => {
+    const board = e.target.closest('.board');
+    if (!board) return;
+    areaInput.value = board.textContent;
+    document.getElementById('waitlist').scrollIntoView();
+    document.getElementById('fullName').focus({ preventScroll: true });
+  });
 
   roleInputs.forEach((input) => {
     input.addEventListener('change', (e) => updateContextualField(e.target.value));
@@ -30,7 +45,6 @@
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     feedback.hidden = true;
-    loadingSkeleton.hidden = true;
 
     const fullName = document.getElementById('fullName').value.trim();
     const email = document.getElementById('email').value.trim();
@@ -51,12 +65,7 @@
 
     submitBtn.disabled = true;
     const originalText = submitBtn.textContent;
-    submitBtn.textContent = 'Saving your spot...';
-
-    // Show skeleton frames ONLY when the network is slow (>250ms)
-    const slowTimer = setTimeout(() => {
-      loadingSkeleton.hidden = false;
-    }, 250);
+    submitBtn.textContent = 'Saving your spot…';
 
     try {
       const res = await fetch('/api/waitlist', {
@@ -65,8 +74,6 @@
         body: JSON.stringify({ fullName, email, role, areaOrRoute }),
       });
       const data = await res.json();
-      clearTimeout(slowTimer);
-      loadingSkeleton.hidden = true;
 
       if (!res.ok) {
         showFeedback(data.error || 'Could not submit right now. Please try again.', true);
@@ -78,8 +85,6 @@
           '/waitlisted?role=' + encodeURIComponent(role) + '&status=' + encodeURIComponent(status);
       }
     } catch {
-      clearTimeout(slowTimer);
-      loadingSkeleton.hidden = true;
       showFeedback('Network error. Please check your connection and try again.', true);
       submitBtn.disabled = false;
       submitBtn.textContent = originalText;

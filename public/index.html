@@ -3,52 +3,37 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SAKAY — Early Access Waitlist (Lipa City)</title>
-  <meta name="description" content="SAKAY is coming to Lipa City, Batangas. Join the Early Access waitlist as a Commuter or Driver. Early testing starts December 29, 2026.">
-  <link rel="icon" type="image/png" href="/assets/favicon.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <title>Komyut: join the waitlist for Lipa and Ibaan</title>
+  <meta name="description" content="Komyut shows the traffic in Lipa before you leave. Drivers and commuters in Lipa City and Ibaan can sign up for the early release. Drivers get in first.">
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+  <link rel="preload" href="/fonts/Gabarito-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="/" aria-label="SAKAY Home">
-        <img src="/assets/sakay-logo.svg" alt="SAKAY" class="brand-logo">
-      </a>
-      <div class="header-meta">
-        <span class="header-date">LIPA AREAS ONLY · DEC 29, 2026</span>
-        <a href="#waitlist" class="header-cta">Join Waitlist</a>
-      </div>
-    </div>
-  </header>
-
   <main>
     <section class="hero">
-      <div class="container hero-grid">
-        <div>
-          <p class="eyebrow">
-            <span class="eyebrow-dot" aria-hidden="true"></span>
-            Early Access · Lipa City, Batangas
-          </p>
-          <h1 class="hero-title">
-            SAKAY is coming <span>to Lipa.</span>
-          </h1>
-          <p class="hero-lead">
-            A Filipino commute app built for everyday jeepney, tricycle, and bus rides around Lipa. Be among the first commuters and drivers to try SAKAY when early testing opens.
-          </p>
-          <div class="hero-actions">
-            <a href="#waitlist" class="btn-primary">Join the Waitlist</a>
-            <span class="hero-note">Early testing starts December 29, 2026</span>
-          </div>
+      <div class="container">
+        <h1 class="hero-title">Driver ka?<br>Una ka.</h1>
+        <p class="hero-lead">Komyut shows which roads are clear and which are jammed before you leave. We’re opening an early release for testing in Lipa and Ibaan, and drivers get in first.</p>
+        <div class="hero-actions">
+          <a href="#waitlist" class="btn btn-white" data-pick="driver">I’m a driver</a>
+          <a href="#waitlist" class="btn btn-line" data-pick="commuter">I’m a commuter</a>
         </div>
+      </div>
+      <div class="road" aria-hidden="true"><img src="/assets/komyut-white.svg" alt="" class="road-jeep" width="706" height="276"></div>
+    </section>
 
-        <div class="hero-visual">
-          <div class="mascot-stage">
-            <div class="mascot-sun" aria-hidden="true"></div>
-            <img src="/assets/sakay-mascot.png" alt="SAKAY Jeepney Mascot" class="mascot-img" width="440" height="336">
-          </div>
+    <section class="routes">
+      <div class="container">
+        <h2 class="section-title">Ruta mo ba ’to?</h2>
+        <p class="section-copy">Komyut starts with these roads. Tap yours and we’ll put it in the form.</p>
+        <div class="boards" id="boards">
+          <button type="button" class="board">Redemptorist Lipa – Ibaan</button>
+          <button type="button" class="board">SM City Lipa – Robinsons Lipa</button>
+          <button type="button" class="board">Public Market – DLSL Marawoy</button>
+          <button type="button" class="board">SM City Lipa – Sabang / Big Ben</button>
+          <button type="button" class="board">Public Market – Tambo Exit</button>
+          <button type="button" class="board">SM City Lipa – STAR Tollway</button>
         </div>
       </div>
     </section>
@@ -56,166 +41,79 @@
     <section id="waitlist" class="waitlist-section">
       <div class="container waitlist-grid">
         <div>
-          <p class="section-kicker">Early Access Sign-Up</p>
-          <h2 class="section-title">Reserve your spot for December 29.</h2>
-          <p class="section-copy">
-            Choose whether you are joining as a <strong>Commuter</strong> or a <strong>Driver</strong> so we can send you the right early-access app build for your phone.
-          </p>
-          <ul class="fact-list">
-            <li><strong>Testing Area</strong><span>Lipa City, Batangas only</span></li>
-            <li><strong>Start Date</strong><span>December 29, 2026</span></li>
-            <li><strong>Who Can Join</strong><span>Commuters &amp; Drivers</span></li>
-          </ul>
+          <h2 class="section-title">Interested? Sali na.</h2>
+          <p class="section-copy">Tell us who you are and where you ride. Signing up is free, and it helps us decide which roads to open first.</p>
+          <h3 class="next-title">What happens next</h3>
+          <ol class="next">
+            <li>We invite drivers first, because the map and the traffic come from drivers who are on the road.</li>
+            <li>Commuters on those roads follow once there are vehicles to see.</li>
+            <li>We email you how to get the app when it’s your turn.</li>
+          </ol>
         </div>
 
         <form id="waitlistForm" class="waitlist-form" novalidate>
-          <div class="field-group">
-            <span class="field-label">I am joining as a:</span>
+          <fieldset class="field-group role-set">
+            <legend class="field-label">I’m joining as a</legend>
             <div class="role-grid">
               <label class="role-option">
-                <input type="radio" name="role" value="commuter" checked>
-                <span class="role-card">
-                  <strong>Commuter</strong>
-                  <span>Daily passenger, student, or worker in Lipa</span>
-                </span>
+                <input type="radio" name="role" value="driver" checked>
+                <span class="role-card"><img src="/assets/komyut-driver.svg" alt="" width="706" height="276"><strong>Driver</strong><span>Jeepney, tricycle or bus. First in line.</span></span>
               </label>
               <label class="role-option">
-                <input type="radio" name="role" value="driver">
-                <span class="role-card">
-                  <strong>Driver</strong>
-                  <span>Jeepney, tricycle, or bus driver in Lipa</span>
-                </span>
+                <input type="radio" name="role" value="commuter">
+                <span class="role-card"><img src="/assets/komyut-logo.svg" alt="" width="706" height="276"><strong>Commuter</strong><span>Student, worker or anyone who rides.</span></span>
               </label>
             </div>
+          </fieldset>
+
+          <div class="field-group">
+            <label for="fullName" class="field-label">Full name</label>
+            <input id="fullName" name="fullName" type="text" class="text-input" maxlength="80" autocomplete="name" required>
           </div>
 
           <div class="field-group">
-            <label for="fullName" class="field-label">Full Name</label>
-            <input id="fullName" name="fullName" type="text" class="text-input" placeholder="e.g. Juan Dela Cruz" autocomplete="name" required>
+            <label for="email" class="field-label">Email</label>
+            <input id="email" name="email" type="email" class="text-input" maxlength="140" autocomplete="email" required aria-describedby="emailHint">
+            <p class="field-hint" id="emailHint">We only use it to send your invite.</p>
           </div>
 
           <div class="field-group">
-            <label for="email" class="field-label">Email Address</label>
-            <input id="email" name="email" type="email" class="text-input" placeholder="you@example.com" autocomplete="email" required>
-            <p class="field-hint">We only use your email to send your Early Access invite.</p>
+            <label for="areaOrRoute" id="areaLabel" class="field-label">Your vehicle and route (optional)</label>
+            <input id="areaOrRoute" name="areaOrRoute" type="text" class="text-input" maxlength="120" placeholder="Jeepney, SM City Lipa – Robinsons Lipa">
           </div>
 
-          <div class="field-group">
-            <label for="areaOrRoute" id="areaLabel" class="field-label">Barangay / Area in Lipa (Optional)</label>
-            <input id="areaOrRoute" name="areaOrRoute" type="text" class="text-input" placeholder="e.g. Poblacion, Marawoy, Sabang, SM Lipa">
-          </div>
-
-          <button type="submit" id="submitBtn" class="btn-primary submit-btn">
-            Join the Waitlist
-          </button>
-
+          <button type="submit" id="submitBtn" class="btn btn-navy submit-btn">Join the waitlist</button>
           <div id="formFeedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
-
-          <div id="loadingSkeleton" class="skeleton-stack" aria-hidden="true" hidden>
-            <div class="skeleton-frame skeleton-frame--short"></div>
-            <div class="skeleton-frame skeleton-frame--lg"></div>
-          </div>
         </form>
       </div>
     </section>
 
-    <section class="features-section" id="features">
-      <div class="container">
-        <p class="section-kicker">What’s Inside SAKAY</p>
-        <h2 class="section-title">One app for Lipa commuters and drivers.</h2>
-        <p class="section-copy">
-          Designed around everyday Lipa City routes—from SM Lipa and Robinsons to Public Market, Marawoy, Sabang, and Tambo.
-        </p>
-
-        <div class="features-split">
-          <div class="feature-col">
-            <h3 class="feature-col-title">
-              <span class="role-badge role-badge--commuter">Commuters</span>
-              Know where your ride is before you step out
-            </h3>
-            <dl class="feature-dl">
-              <div class="feature-item">
-                <dt>Live Vehicle &amp; Route Map</dt>
-                <dd>Track Jeepneys, Buses, and Tricycles moving around Lipa and tap any ride to follow its route.</dd>
-              </div>
-              <div class="feature-item">
-                <dt>TODA Queues &amp; Seats</dt>
-                <dd>Check available units at local TODAs, estimated departure times, and whether a vehicle is open or full.</dd>
-              </div>
-              <div class="feature-item">
-                <dt>Wave, Para Po &amp; Arkila</dt>
-                <dd>Wave at nearby rides, send a Para Po drop-off notice while riding, or rent an available vehicle for group trips.</dd>
-              </div>
-              <div class="feature-item">
-                <dt>Friends Radar</dt>
-                <dd>See when friends you’ve added are aboard a nearby vehicle so you can ride together.</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div class="feature-col">
-            <h3 class="feature-col-title">
-              <span class="role-badge role-badge--driver">Drivers</span>
-              Clearer routes, passengers, and daily earnings
-            </h3>
-            <dl class="feature-dl">
-              <div class="feature-item">
-                <dt>Dedicated TODA Route View</dt>
-                <dd>Start or stop your ride with a locked route display and live map following for your assigned TODA.</dd>
-              </div>
-              <div class="feature-item">
-                <dt>Waiting Passengers &amp; Boarding</dt>
-                <dd>Spot commuters waiting or waving along your route and get instant boarding updates.</dd>
-              </div>
-              <div class="feature-item">
-                <dt>Trip &amp; Fare Tracking</dt>
-                <dd>Monitor passenger count, distance remaining, and estimated earnings as passengers board.</dd>
-              </div>
-              <div class="feature-item">
-                <dt>Arkila Rent Alerts &amp; Reviews</dt>
-                <dd>Accept or decline nearby rent requests with pickup-to-dropoff routing, and view passenger ratings.</dd>
-              </div>
-            </dl>
-          </div>
+    <section class="inside">
+      <div class="container inside-grid">
+        <div>
+          <h2 class="section-title">For drivers</h2>
+          <ul>
+            <li><strong>See the jam first.</strong> Roads are coloured by how fast they’re really moving.</li>
+            <li><strong>Let passengers find you.</strong> Go live and your vehicle shows on the map. Go offline and it’s gone.</li>
+            <li><strong>See who’s waiting.</strong> Commuters within 1 km who choose to share show up as an approximate spot, never by name.</li>
+          </ul>
         </div>
-      </div>
-    </section>
-
-    <section class="steps-section">
-      <div class="container">
-        <p class="section-kicker">How Early Access Works</p>
-        <h2 class="section-title">Simple steps from sign-up to your first ride.</h2>
-        <ol class="steps-list">
-          <li class="step-row">
-            <span class="step-num">01</span>
-            <div>
-              <h3>Pick Commuter or Driver</h3>
-              <p>Drivers and commuters use separate tools inside SAKAY, so your choice tells us which early-access invite to send you.</p>
-            </div>
-          </li>
-          <li class="step-row">
-            <span class="step-num">02</span>
-            <div>
-              <h3>Early Testing Opens December 29, 2026</h3>
-              <p>Our initial testing phase is focused on Lipa City areas only so routes and TODA info stay accurate.</p>
-            </div>
-          </li>
-          <li class="step-row">
-            <span class="step-num">03</span>
-            <div>
-              <h3>Check Your Inbox</h3>
-              <p>Once testing opens, we will email your download and access instructions directly.</p>
-            </div>
-          </li>
-        </ol>
+        <div>
+          <h2 class="section-title">For commuters</h2>
+          <ul>
+            <li><strong>Check before you leave.</strong> Know which roads are clear, slow or jammed.</li>
+            <li><strong>See your ride coming.</strong> Follow a live jeepney, tricycle or bus and get an estimated arrival time.</li>
+            <li><strong>Travel with friends.</strong> Share your trip only with friends you accept, only when you want to.</li>
+          </ul>
+        </div>
       </div>
     </section>
   </main>
 
   <footer class="site-footer">
     <div class="container footer-inner">
-      <img src="/assets/sakay-logo.svg" alt="SAKAY" class="footer-logo">
-      <span>SAKAY · Lipa City, Batangas · Early Testing Starts December 29, 2026</span>
+      <img src="/assets/komyut-logo.svg" alt="Komyut" class="footer-logo" width="706" height="276">
+      <span>Lipa City and Ibaan, Batangas</span>
     </div>
   </footer>
 

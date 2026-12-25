@@ -165,7 +165,7 @@ module.exports = async function handler(req, res) {
           `SELECT id, full_name, email, role, area_or_route, created_at
            FROM waitlist_signups
            ${where}
-           ORDER BY created_at DESC`,
+           ORDER BY (role = 'driver') DESC, created_at DESC`,
           params
         ),
       ]);

@@ -48,7 +48,7 @@ module.exports = async function handler(req, res) {
       return res.status(200).json({
         ok: true,
         alreadyJoined: true,
-        message: 'Naka-list ka na! We already have your email on the SAKAY waitlist.',
+        message: 'Nakalista ka na! We already have your email on the Komyut waitlist.',
       });
     }
 
@@ -58,8 +58,8 @@ module.exports = async function handler(req, res) {
       role: result.rows[0].role,
       message:
         role === 'driver'
-          ? 'Salamat, Kuya/Ate! You are on the Driver Early Access waitlist for Lipa.'
-          : 'Pasok ka na! You are on the Commuter Early Access waitlist for Lipa.',
+          ? 'Salamat, Kuya/Ate! You are on the driver waitlist.'
+          : 'Pasok ka na! You are on the commuter waitlist.',
     });
   } catch (err) {
     console.error('Waitlist insert error:', err);

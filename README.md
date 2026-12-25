@@ -1,15 +1,15 @@
-# SAKAY — Early Access Waitlist (Lipa City, Batangas)
+# Komyut waitlist
 
-Waitlist website for **SAKAY**, built for Vercel + Supabase PostgreSQL.
+Sign-up site for drivers and commuters in Lipa City and Ibaan who want the early release of Komyut. Drivers get in first. Vercel (static pages and functions) with PostgreSQL on Supabase.
 
-## Features
-- **Commuter & Driver Role Selection:** Visitors choose **Commuter** or **Driver** so you can send the appropriate Early Access build on December 29, 2026.
-- **Private Owner-Only Dashboard (`/admin`):** Waitlist counts and sign-up emails are never shown publicly. Only you can view totals, filter by Commuter/Driver, or export CSV using `ADMIN_PASSWORD`.
-- **Duplicate Email Protection:** Prevents duplicate entries cleanly.
+- `/` the call to action, the six routes and the form. `/?role=driver#waitlist` opens it with Driver chosen, for posters.
+- `/admin` totals, list and CSV, for the owner only (`ADMIN_PASSWORD`). Drivers are listed first.
+- An email can only join once.
 
 ## Deploy to Vercel
-1. Import `https://github.com/Jaykris11/Waitlist` in Vercel.
-2. Add two **Environment Variables** in Vercel Project Settings:
-   - `DATABASE_URL`: Your Supabase PostgreSQL connection string (`postgresql://postgres...:5432/postgres`).
-   - `ADMIN_PASSWORD`: A strong private password for `/admin`.
-3. Deploy! The `waitlist_signups` table is created automatically on first request (or you can run `waitlist_schema.sql` in Supabase SQL Editor).
+1. Import this repository in Vercel.
+2. Add two environment variables: `DATABASE_URL` (Supabase connection string) and `ADMIN_PASSWORD` (long and private).
+3. Deploy. The `waitlist_signups` table is created on the first request, or run `waitlist_schema.sql` yourself.
+
+## Posters
+`posters/build.py` draws them from the app's own logo files and `posters/render.sh` turns them into pictures in `posters/options`. If the site's address changes, change `SITE` in `build.py` and draw them again: the QR codes contain the address.
