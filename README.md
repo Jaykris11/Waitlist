@@ -19,4 +19,6 @@ The QR code on `posters/install/*.png` opens `/get`. It gives iPhones the Add to
 
 `/app` is a **demo**: real roads, made-up vehicles and traffic, and it says so on the map. `public/app/map.html` is a copy of the app's `komyut_map.html` with only the font addresses changed. Live data needs the backend to be hosted.
 
+Without internet, `/app` shows `public/offline-data.json` (routes, estimated travel times, fares, terminals). Edit that file when fares change. Set `KOMYUT_API_URL` in Vercel to the backend's address and redeploy; the app then saves fresh routes and terminals from it.
+
 `posters/scene.js` is the 3D picture, `posters/install.py` adds the words.

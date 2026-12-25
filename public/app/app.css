@@ -15,7 +15,7 @@ header { position: fixed; top: calc(env(safe-area-inset-top) + 10px); left: 12px
 .search span { flex: 1; } .search b { font-size: 17px; }
 .search img { width: 42px; } .search img:last-child { width: 25px; }
 .demo { width: max-content; margin-top: 8px; padding: 6px 13px; border-radius: 15px; background: var(--ink); color: #fff; font-size: 14px; }
-.round { position: fixed; right: 12px; bottom: calc(env(safe-area-inset-bottom) + 210px); display: grid; gap: 10px; }
+.round { position: fixed; right: 12px; bottom: calc(env(safe-area-inset-bottom) + 256px); display: grid; gap: 10px; }
 .round button { width: 50px; height: 50px; border-radius: 25px; background: #fff; box-shadow: var(--shadow); display: grid; place-items: center; }
 .round button[aria-pressed=true] { background: var(--tint); }
 .round img { width: 27px; }
@@ -33,4 +33,18 @@ dialog { position: fixed; inset: auto 0 0; width: 100%; max-width: 544px; max-he
 dialog::backdrop { background: rgba(10,10,10,.4); }
 .dTop { display: flex; align-items: center; justify-content: space-between; } h1 { font: 800 28px Gabarito, sans-serif; letter-spacing: -.02em; }
 #placeList button { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; border-bottom: 1px solid var(--tint); font-size: 17px; } #placeList img { width: 24px; }
-#toast { position: fixed; left: 16px; right: 16px; bottom: calc(env(safe-area-inset-bottom) + 220px); max-width: 380px; margin: auto; padding: 12px 18px; border-radius: 16px; background: var(--ink); color: #fff; text-align: center; }
+#toast { position: fixed; left: 16px; right: 16px; bottom: calc(env(safe-area-inset-bottom) + 266px); max-width: 380px; margin: auto; padding: 12px 18px; border-radius: 16px; background: var(--ink); color: #fff; text-align: center; }
+.net { width: fit-content; margin-top: 8px; padding: 8px 14px; border-radius: 15px; background: #fff; color: var(--ink); font-size: 14px; box-shadow: var(--shadow); }
+dialog .net { width: auto; margin: 0 0 12px; background: var(--tint); box-shadow: none; }
+.second { width: 100%; min-height: 48px; border-radius: 24px; background: var(--tint); color: var(--navy); text-align: center; }
+.tall { height: 92%; max-height: 92%; }
+#guideBody h2 { margin: 26px 0 6px; font: 800 21px Gabarito, sans-serif; }
+#guideBody h2:first-child { margin-top: 0; }
+#guideBody p, #guideBody li { font-weight: 500; line-height: 1.45; } #guideBody ul { padding-left: 1.2em; } #guideBody li { padding: 3px 0; }
+details { border-bottom: 1px solid var(--tint); } summary { min-height: 60px; padding: 10px 0; cursor: pointer; font-size: 17px; }
+summary small { margin-top: 2px; } details p { padding-bottom: 12px; }
+table { width: 100%; border-collapse: collapse; } th, td { padding: 9px 0; border-bottom: 1px solid var(--tint); text-align: left; font-weight: 500; } th { font-weight: 700; } td + td, th + th { text-align: right; }
+.install { position: fixed; z-index: 2; left: 12px; right: 12px; bottom: calc(env(safe-area-inset-bottom) + 12px); max-width: 520px; margin: auto; display: flex; align-items: center; gap: 12px; padding: 12px; border-radius: 20px; background: var(--navy); color: #fff; box-shadow: var(--shadow); }
+.install > img { width: 46px; border-radius: 11px; } .install p { flex: 1; } .install small { color: #fff; }
+.install .go { min-height: 44px; padding: 0 18px; border-radius: 22px; background: #fff; color: var(--navy); }
+#installNo { width: 44px; height: 44px; display: grid; place-items: center; } #installNo img { width: 22px; filter: invert(1); }

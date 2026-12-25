@@ -1,0 +1,117 @@
+{
+ "updated": "2026-12-25",
+ "routes": [
+  {
+   "name": "SM City Lipa – Robinsons Lipa",
+   "type": "JEEPNEY",
+   "stops": [
+    "SM City Lipa",
+    "Robinsons Place Lipa"
+   ],
+   "km": 3.4,
+   "minutes": [
+    8,
+    20
+   ]
+  },
+  {
+   "name": "Lipa Public Market – DLSL Marawoy",
+   "type": "TRICYCLE",
+   "stops": [
+    "Lipa Public Market",
+    "DLSL Gate 1, Marawoy"
+   ],
+   "km": 4.5,
+   "minutes": [
+    11,
+    27
+   ]
+  },
+  {
+   "name": "Lipa Public Market – Tambo Exit",
+   "type": "JEEPNEY",
+   "stops": [
+    "Lipa Public Market",
+    "Tambo Rotonda"
+   ],
+   "km": 8.4,
+   "minutes": [
+    20,
+    50
+   ]
+  },
+  {
+   "name": "SM Lipa – STAR Tollway Express",
+   "type": "BUS",
+   "stops": [
+    "SM City Lipa",
+    "STAR Tollway"
+   ],
+   "km": 7.0,
+   "minutes": [
+    17,
+    42
+   ]
+  },
+  {
+   "name": "SM City Lipa – Sabang / Big Ben",
+   "type": "TRICYCLE",
+   "stops": [
+    "SM City Lipa",
+    "Big Ben, Sabang"
+   ],
+   "km": 2.2,
+   "minutes": [
+    5,
+    13
+   ]
+  },
+  {
+   "name": "Redemptorist Lipa – Ibaan Public Market",
+   "type": "JEEPNEY",
+   "stops": [
+    "Redemptorist Lipa",
+    "Ibaan Public Market"
+   ],
+   "km": 15.0,
+   "minutes": [
+    36,
+    90
+   ]
+  }
+ ],
+ "schedule": "There is no fixed timetable. Vehicles usually leave when enough seats are filled, and there are fewer early in the morning and at night.",
+ "terminals": [
+  {
+   "name": "SM City Lipa",
+   "rides": "Jeepneys, tricycles and buses"
+  },
+  {
+   "name": "Lipa Public Market",
+   "rides": "Jeepneys and tricycles"
+  },
+  {
+   "name": "Redemptorist Lipa",
+   "rides": "Jeepneys and tricycles to Ibaan"
+  }
+ ],
+ "fares": {
+  "from": "2026-09-28",
+  "baseKm": 4,
+  "jeepney": {
+   "base": 14,
+   "perKm": 2
+  },
+  "modern": {
+   "base": 17,
+   "perKm": 2.4
+  },
+  "discount": 20
+ },
+ "tips": [
+  "Students, seniors and persons with disability get 20% off. Bring your ID.",
+  "The fare guide posted inside the vehicle is the one to follow.",
+  "Tricycle and bus fares are not listed here. Ask before you ride.",
+  "To report a problem with a jeepney or bus, call the LTFRB at 1342."
+ ]
+}

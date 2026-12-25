@@ -42,7 +42,7 @@
   let hide; const toast = (t) => { $('toast').textContent = t; $('toast').hidden = false; clearTimeout(hide); hide = setTimeout(() => { $('toast').hidden = true; }, 3800); };
 
   map.tell = (what, a) => { if (what === 'select') { if (!a.key || a.key[0] === 'v') pick(a.key); } if (what === 'unfollow') { following = false; $('follow').textContent = 'Follow this ride'; } };
-  map.setPad(200); tick(); drawTraffic(); setInterval(tick, 2000);
+  map.setPad(246); tick(); drawTraffic(); setInterval(tick, 2000);
 
   const worst = roads[0];
   $('jamBar').style.background = COLOR[worst.level]; $('jamText').textContent = `Jammed on ${worst.road}`; $('jamSub').textContent = `${worst.kph} km/h, SM City Lipa to Robinsons`;

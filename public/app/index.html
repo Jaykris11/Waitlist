@@ -6,6 +6,8 @@
   <title>Komyut</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#0B2265">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-title" content="Komyut">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <link rel="manifest" href="/app/app.webmanifest">
@@ -18,6 +20,7 @@
   <header>
     <button type="button" id="search" class="search"><img src="/app/komyut_mark.svg" alt=""><span><b id="where">Where are you?</b><small id="whereSub">Choose a place to see arrival times</small></span><img src="/app/ic_search.svg" alt=""></button>
     <p class="demo">Demo: sample vehicles and traffic, not live</p>
+    <p class="net" id="net" role="status" hidden></p>
   </header>
   <div class="round">
     <button type="button" id="traffic" aria-pressed="true" aria-label="Show traffic"><img src="/app/ic_traffic_on.svg" alt=""></button>
@@ -27,6 +30,7 @@
     <div id="home">
       <button type="button" class="jam" id="jam"><i id="jamBar"></i><span><b id="jamText"></b><small id="jamSub"></small></span></button>
       <div class="chips" id="chips"><button type="button" data-t="ALL">All</button><button type="button" data-t="JEEPNEY">Jeepneys</button><button type="button" data-t="TRICYCLE">Tricycles</button><button type="button" data-t="BUS">Buses</button></div>
+      <button type="button" class="second" id="openRoutes">Routes, fares and terminals</button>
       <a class="join" href="/#waitlist">Join the waitlist for the real one</a>
     </div>
     <div id="car" hidden>
@@ -35,8 +39,11 @@
       <button type="button" class="main" id="follow">Follow this ride</button>
     </div>
   </section>
+  <aside class="install" id="install" hidden><img src="/app/icon-180.png" alt=""><p><b>Add Komyut to your phone</b><small id="installHow"></small></p><button type="button" class="go" id="installGo" hidden>Install</button><button type="button" id="installNo" aria-label="Close"><img src="/app/ic_close.svg" alt=""></button></aside>
+  <dialog id="guide" class="tall"><div class="dTop"><h1>Routes and fares</h1><button type="button" id="closeGuide" aria-label="Close"><img src="/app/ic_close.svg" alt=""></button></div><p class="net" id="guideNet" hidden></p><div id="guideBody"></div></dialog>
   <dialog id="places"><div class="dTop"><h1>Where are you?</h1><button type="button" id="closePlaces" aria-label="Close"><img src="/app/ic_close.svg" alt=""></button></div><div id="placeList"></div></dialog>
   <p id="toast" role="status" hidden></p>
+  <script src="/app/guide.js"></script>
   <script src="/app/app.js"></script>
 </body>
 </html>
