@@ -11,7 +11,7 @@ sys.path.insert(0, str(APP / "brand/tools")); sys.dont_write_bytecode = True
 import build_brand as b
 FONTS = APP / "SakaynectApp/Resources/Fonts"
 N, K, W, SKY, GREY = b.BLUE, b.INK, b.WHITE, b.SKY, b.GREY
-SITE = "sakaywaitlist.vercel.app"
+SITE = "komyutlipa.vercel.app"
 FILES = {"G": "Gabarito-ExtraBold", "M": "Barlow-Medium", "S": "Barlow-SemiBold", "B": "Barlow-Bold", "C": "BarlowCondensed-ExtraBold"}
 
 

@@ -2,329 +2,183 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Komyut waitlist, owner only</title>
+  <title>Komyut waitlist: who signed up</title>
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
   <link rel="stylesheet" href="/styles.css">
   <style>
-    .site-header { border-bottom: 2px solid var(--ink); }
-    .header-inner { display: flex; align-items: center; justify-content: space-between; padding-top: 14px; padding-bottom: 14px; }
-    .brand-logo { width: 132px; }
-    .admin-main { padding: 40px 0 72px; }
-    .login-box {
-      max-width: 420px;
-      margin: 36px auto;
-      padding: 32px;
-      border: 1.5px solid var(--line);
-      border-radius: 14px;
-      background: var(--tint);
-    }
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 16px;
-      margin: 24px 0;
-    }
-    .stat-box {
-      padding: 20px;
-      border: 1.5px solid var(--line);
-      border-radius: 12px;
-      background: var(--tint);
-    }
-    .stat-box span {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--muted);
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-    .stat-box strong {
-      display: block;
-      margin-top: 6px;
-      font-family: var(--display);
-      font-size: 2.2rem;
-      color: var(--navy);
-    }
-    .toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin: 24px 0 16px;
-    }
-    .filter-group {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .btn-ghost {
-      min-height: 40px;
-      padding: 0 14px;
-      border: 1.5px solid var(--line);
-      border-radius: 8px;
-      background: var(--tint);
-      color: var(--ink);
-      font-family: var(--sans);
-      font-size: 13.5px;
-      font-weight: 700;
-      cursor: pointer;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-    }
-    .btn-ghost.is-active {
-      border-color: var(--navy);
-      background: var(--navy);
-      color: #fff;
-    }
-    .table-wrap {
-      overflow-x: auto;
-      border: 1.5px solid var(--line);
-      border-radius: 12px;
-      background: var(--tint);
-    }
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 14px;
-    }
-    th, td {
-      padding: 13px 16px;
-      border-bottom: 1px solid var(--line);
-      text-align: left;
-    }
-    th {
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      background: #fff;
-    }
-    tr:last-child td { border-bottom: none; }
-    .role-tag {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-    }
-    .role-tag.commuter { background: var(--tint); color: var(--navy-dark); }
-    .role-tag.driver { background: var(--line); color: var(--ink); }
-    .del-btn {
-      border: none;
-      background: none;
-      color: var(--error);
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
+    body { font-size: 17px; }
+    .gate { max-width: 420px; margin: 12vh auto; padding: 0 24px; }
+    .gate img { width: 150px; margin-bottom: 30px; }
+    .gate h1 { font-size: 2.6rem; margin-bottom: 24px; }
+    .gate form .btn { width: 100%; }
+    main.wrap { padding-top: 40px; padding-bottom: 80px; }
+    main h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); }
+    main h2 { font-size: 1.5rem; }
+    .top-in .btn-small { min-height: 44px; }
+    .sum { display: grid; gap: 40px; margin: 30px 0 44px; }
+    .split { display: flex; height: 58px; margin: 14px 0 12px; border-radius: 12px; overflow: hidden; background: var(--tint); }
+    .split i { display: block; min-width: 0; }
+    .split i:first-child { background: var(--ink); }
+    .split i:last-child { background: var(--navy); }
+    .legend { display: flex; flex-wrap: wrap; gap: 8px 34px; }
+    .legend div { display: flex; align-items: baseline; gap: 9px; }
+    .legend b { font: 800 2.6rem/1 var(--display); }
+    .legend .c b { color: var(--navy); }
+    .week { margin-top: 12px; color: var(--muted); }
+    .bars { display: grid; gap: 9px; margin-top: 16px; list-style: none; }
+    .bars li { display: grid; grid-template-columns: minmax(0, 15.5em) 1fr; gap: 14px; align-items: center; font-size: 16px; }
+    .bars span:last-child { display: flex; align-items: center; gap: 2px; }
+    .bars i { height: 16px; }
+    .bars i.d { background: var(--ink); } .bars i.c { background: var(--navy); }
+    .bars em { margin-left: 8px; font-style: normal; font-weight: 700; }
+    .tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 14px; }
+    .tabs { display: flex; padding: 4px; border-radius: 26px; background: var(--tint); }
+    .tabs button { min-height: 44px; padding: 0 18px; border: 0; border-radius: 22px; background: none; font: 700 16px var(--sans); color: var(--ink); cursor: pointer; }
+    .tabs button[aria-pressed=true] { background: var(--navy); color: #fff; }
+    .tools input { flex: 1 1 220px; min-height: 50px; padding: 0 18px; border: 2px solid var(--line); border-radius: 25px; font: 500 17px var(--sans); }
+    table { width: 100%; border-collapse: collapse; }
+    th { text-align: left; font-weight: 600; color: var(--muted); font-size: 15px; }
+    th, td { padding: 13px 14px 13px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+    td { overflow-wrap: anywhere; }
+    .who { display: inline-block; padding: 2px 12px; border-radius: 14px; color: #fff; font-weight: 700; font-size: 15px; background: var(--navy); }
+    .who.driver { background: var(--ink); }
+    .del { padding: 0; line-height: 1.5; border: 0; background: none; color: var(--error); font: 600 16px var(--sans); cursor: pointer; }
+    td a { color: var(--navy); }
+    .none { padding: 40px 0; color: var(--muted); }
+    #msg { min-height: 1.5em; margin-top: 12px; font-weight: 600; }
+    @media (min-width: 920px) { .sum { grid-template-columns: 1fr 1fr; gap: 72px; } }
+    @media (max-width: 760px) {
+      thead { display: none; } tr { display: block; padding: 14px 0; border-bottom: 1px solid var(--line); } td { display: block; padding: 2px 0; border: 0; }
+      .bars li { grid-template-columns: 1fr; gap: 3px; }
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="/" aria-label="Komyut home">
-        <img src="/assets/komyut-logo.svg" alt="Komyut" class="brand-logo">
-      </a>
-      <a href="/" class="btn-ghost">Back to Waitlist</a>
-    </div>
-  </header>
+  <div id="loginView" class="gate" hidden>
+    <img src="/assets/komyut-logo.svg" alt="Komyut" width="706" height="276">
+    <h1>Who signed up</h1>
+    <form id="loginForm">
+      <div class="field"><label for="adminPass">Owner password</label><input id="adminPass" type="password" required autocomplete="current-password"></div>
+      <button type="submit" id="loginBtn" class="btn btn-navy">Open the list</button>
+      <p id="loginError" class="error" role="alert" hidden></p>
+    </form>
+  </div>
 
-  <main class="container admin-main">
-    <div id="loginView" class="login-box">
-      <h1 class="section-title" style="font-size: 1.7rem;">Waitlist Dashboard</h1>
-      <p class="section-copy" style="font-size: 14px;">Enter your owner password to view total sign-ups and Commuter / Driver details.</p>
-      <form id="loginForm">
-        <div class="field-group">
-          <label for="adminPass" class="field-label">Owner Password</label>
-          <input id="adminPass" type="password" class="text-input" required autocomplete="current-password">
-        </div>
-        <button type="submit" id="loginBtn" class="btn btn-navy submit-btn">Unlock Dashboard</button>
-        <div id="loginError" class="form-feedback is-error" hidden></div>
-      </form>
-    </div>
-
-    <div id="dashView" hidden>
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px;">
-        <div>
-          <h1 class="section-title" style="margin-bottom:0;">Komyut waitlist</h1>
-        </div>
-        <button id="logoutBtn" class="btn-ghost" type="button">Lock</button>
+  <div id="dashView" hidden>
+    <header class="top"><div class="wrap top-in">
+      <a href="/" class="logo"><img src="/assets/komyut-logo.svg" alt="Komyut website" width="706" height="276"></a>
+      <button id="refreshBtn" class="btn btn-line btn-small" type="button">Refresh</button>
+      <button id="logoutBtn" class="btn btn-navy btn-small" type="button">Log out</button>
+    </div></header>
+    <main class="wrap">
+      <h1 id="total"></h1>
+      <div class="sum">
+        <section>
+          <h2>Drivers and commuters</h2>
+          <div class="split" aria-hidden="true"><i id="barD"></i><i id="barC"></i></div>
+          <div class="legend"><div><b id="nD">0</b><span id="lD">drivers</span></div><div class="c"><b id="nC">0</b><span id="lC">commuters</span></div></div>
+          <p class="week" id="week"></p>
+        </section>
+        <section><h2>By route</h2><ul class="bars" id="bars"></ul></section>
       </div>
-
-      <div class="stats-row">
-        <div class="stat-box"><span>Total Waitlisted</span><strong id="countTotal">0</strong></div>
-        <div class="stat-box"><span>Commuters</span><strong id="countCommuters">0</strong></div>
-        <div class="stat-box"><span>Drivers</span><strong id="countDrivers">0</strong></div>
+      <div class="tools">
+        <div class="tabs" id="tabs"><button type="button" data-role="">Everyone</button><button type="button" data-role="driver">Drivers</button><button type="button" data-role="commuter">Commuters</button></div>
+        <input id="search" type="search" placeholder="Search name, email or route" aria-label="Search name, email or route">
+        <button id="copyBtn" class="btn btn-line btn-small" type="button">Copy emails</button>
+        <button id="csvBtn" class="btn btn-line btn-small" type="button">Download list</button>
       </div>
-
-      <div class="toolbar">
-        <div class="filter-group">
-          <button class="btn-ghost is-active" data-role="all" type="button">All</button>
-          <button class="btn-ghost" data-role="commuter" type="button">Commuters</button>
-          <button class="btn-ghost" data-role="driver" type="button">Drivers</button>
-        </div>
-        <div class="filter-group">
-          <button id="refreshBtn" class="btn-ghost" type="button">Refresh</button>
-          <button id="exportCsvBtn" class="btn-ghost" type="button">Export CSV</button>
-        </div>
-      </div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Name</th>
-              <th>Email</th>
-              <th>Role</th>
-              <th>Area / Route</th>
-              <th>Joined</th>
-              <th></th>
-            </tr>
-          </thead>
-          <tbody id="tableBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </main>
+      <table><thead><tr><th>Name</th><th>Type</th><th>Vehicle and route</th><th>Email</th><th>Joined</th><th><span hidden>Remove</span></th></tr></thead><tbody id="rows"></tbody></table>
+      <p id="none" class="none" hidden></p>
+      <p id="msg" role="status"></p>
+    </main>
+  </div>
 
   <script>
     (function () {
-      const loginView = document.getElementById('loginView');
-      const dashView = document.getElementById('dashView');
-      const loginForm = document.getElementById('loginForm');
-      const loginBtn = document.getElementById('loginBtn');
-      const loginError = document.getElementById('loginError');
-      const tableBody = document.getElementById('tableBody');
-      let currentRole = 'all';
-      let cachedRows = [];
+      const $ = (id) => document.getElementById(id), API = '/api/admin/waitlist';
+      const ROUTES = ['Redemptorist Lipa – Ibaan', 'SM City Lipa – Robinsons Lipa', 'Public Market – DLSL Marawoy', 'SM City Lipa – Sabang / Big Ben', 'Public Market – Tambo Exit', 'SM City Lipa – STAR Tollway'];
+      let all = [], role = '';
+      const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+      const many = (n, one) => one + (n === 1 ? '' : 's');
+      const say = (t) => { $('msg').textContent = t; };
+      const post = (body) => fetch(API, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+      const show = (open) => { $('loginView').hidden = open; $('dashView').hidden = !open; };
 
-      async function loadData() {
-        const query = currentRole === 'all' ? '' : '?role=' + encodeURIComponent(currentRole);
-        const res = await fetch('/api/admin/waitlist' + query, { credentials: 'same-origin' });
-        if (!res.ok) throw new Error('Unauthorized');
-        const data = await res.json();
-        document.getElementById('countTotal').textContent = data.counts.total;
-        document.getElementById('countCommuters').textContent = data.counts.commuters;
-        document.getElementById('countDrivers').textContent = data.counts.drivers;
-        cachedRows = data.signups || [];
-        renderRows(cachedRows);
+      async function load() {
+        const res = await fetch(API);
+        if (res.status === 401) { show(false); return; }
+        if (!res.ok) throw new Error((await res.json()).error);
+        all = (await res.json()).signups;
+        show(true); summary(); draw();
+      }
+      function summary() {
+        const d = all.filter((r) => r.role === 'driver').length, c = all.length - d, since = Date.now() - 7 * 864e5;
+        $('total').textContent = all.length + (all.length === 1 ? ' person' : ' people') + ' on the waitlist';
+        $('nD').textContent = d; $('nC').textContent = c; $('lD').textContent = many(d, 'driver'); $('lC').textContent = many(c, 'commuter');
+        $('barD').style.flex = d; $('barC').style.flex = c;
+        $('week').textContent = all.filter((r) => new Date(r.created_at) > since).length + ' joined in the last 7 days';
+        const groups = ROUTES.map((n) => [n, all.filter((r) => (r.area_or_route || '').includes(n))]);
+        groups.push(['Another route, or not given', all.filter((r) => !ROUTES.some((n) => (r.area_or_route || '').includes(n)))]);
+        const top = Math.max(1, ...groups.map((g) => g[1].length));
+        $('bars').innerHTML = groups.map(([n, l]) => {
+          const dr = l.filter((r) => r.role === 'driver').length, w = (x) => `width:${(x / top) * 82}%`;
+          return `<li><span>${esc(n)}</span><span title="${dr} ${many(dr, 'driver')}, ${l.length - dr} ${many(l.length - dr, 'commuter')}">${dr ? `<i class="d" style="${w(dr)}"></i>` : ''}${l.length - dr ? `<i class="c" style="${w(l.length - dr)}"></i>` : ''}<em>${l.length}</em></span></li>`;
+        }).join('');
+      }
+      function picked() {
+        const q = $('search').value.trim().toLowerCase();
+        return all.filter((r) => (!role || r.role === role) && (!q || [r.full_name, r.email, r.area_or_route].join(' ').toLowerCase().includes(q)));
+      }
+      function draw() {
+        const list = picked();
+        document.querySelectorAll('#tabs button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.role === role)));
+        $('rows').innerHTML = list.map((r) => `<tr><td><strong>${esc(r.full_name)}</strong></td><td><span class="who ${esc(r.role)}">${r.role === 'driver' ? 'Driver' : 'Commuter'}</span></td><td>${esc(r.area_or_route || 'Not given')}</td><td><a href="mailto:${esc(r.email)}">${esc(r.email)}</a></td><td>${new Date(r.created_at).toLocaleString('en-PH', { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' })}</td><td><button class="del" type="button" data-id="${esc(r.id)}" aria-label="Remove ${esc(r.full_name)}">Remove</button></td></tr>`).join('');
+        document.querySelector('thead').hidden = !list.length;
+        $('none').hidden = !!list.length;
+        $('none').textContent = all.length ? 'Nobody matches that. Clear the search or choose Everyone.' : 'Nobody has signed up yet. Share the website or a poster to get the first ones.';
+        say('');
       }
 
-      function escapeHtml(s) {
-        return String(s || '').replace(/[&<>"']/g, (c) => ({
-          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-        }[c]));
-      }
-
-      function renderRows(rows) {
-        if (!rows.length) {
-          tableBody.innerHTML = '<tr><td colspan="6" style="text-align:center; padding:28px; color:var(--muted);">No sign-ups yet for this filter.</td></tr>';
-          return;
-        }
-        tableBody.innerHTML = rows.map((r) => `
-          <tr>
-            <td><strong>${escapeHtml(r.full_name)}</strong></td>
-            <td>${escapeHtml(r.email)}</td>
-            <td><span class="role-tag ${escapeHtml(r.role)}">${escapeHtml(r.role)}</span></td>
-            <td>${escapeHtml(r.area_or_route || '—')}</td>
-            <td>${new Date(r.created_at).toLocaleDateString()}</td>
-            <td><button class="del-btn" data-id="${r.id}" type="button">Remove</button></td>
-          </tr>
-        `).join('');
-      }
-
-      loginForm.addEventListener('submit', async (e) => {
+      $('loginForm').addEventListener('submit', async (e) => {
         e.preventDefault();
-        loginError.hidden = true;
-        loginBtn.disabled = true;
-        const pass = document.getElementById('adminPass').value;
+        $('loginError').hidden = true; $('loginBtn').disabled = true;
         try {
-          const res = await fetch('/api/admin/waitlist', {
-            method: 'POST',
-            credentials: 'same-origin',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ password: pass }),
-          });
-          const out = await res.json();
-          if (!res.ok) {
-            loginError.textContent = out.error || 'Incorrect owner password.';
-            loginError.hidden = false;
-            return;
-          }
-          document.getElementById('adminPass').value = '';
-          await loadData();
-          loginView.hidden = true;
-          dashView.hidden = false;
-        } catch {
-          loginError.textContent = 'Unable to sign in right now.';
-          loginError.hidden = false;
-        } finally {
-          loginBtn.disabled = false;
+          const res = await post({ password: $('adminPass').value });
+          if (!res.ok) throw new Error((await res.json()).error);
+          $('adminPass').value = '';
+          await load();
+        } catch (err) {
+          $('loginError').textContent = err.message || 'Something went wrong. Try again.'; $('loginError').hidden = false;
         }
+        $('loginBtn').disabled = false;
       });
-
-      document.querySelectorAll('[data-role]').forEach((btn) => {
-        btn.addEventListener('click', async () => {
-          document.querySelectorAll('[data-role]').forEach((b) => b.classList.remove('is-active'));
-          btn.classList.add('is-active');
-          currentRole = btn.dataset.role;
-          await loadData();
-        });
+      $('tabs').addEventListener('click', (e) => { if (e.target.dataset.role !== undefined) { role = e.target.dataset.role; draw(); } });
+      $('search').addEventListener('input', draw);
+      $('refreshBtn').addEventListener('click', () => load().then(() => say('Up to date.')).catch((e) => say(e.message)));
+      $('logoutBtn').addEventListener('click', async () => { await post({ action: 'logout' }); all = []; $('rows').innerHTML = ''; show(false); });
+      $('rows').addEventListener('click', async (e) => {
+        const r = all.find((x) => String(x.id) === e.target.dataset.id);
+        if (!r || !confirm(`Remove ${r.full_name} from the waitlist? This can’t be undone.`)) return;
+        const res = await fetch(API + '?id=' + encodeURIComponent(r.id), { method: 'DELETE' });
+        await load().catch(() => {});
+        say(res.ok ? r.full_name + ' was removed.' : 'Could not remove ' + r.full_name + '. Try again.');
       });
-
-      document.getElementById('refreshBtn').addEventListener('click', loadData);
-
-      document.getElementById('logoutBtn').addEventListener('click', async () => {
-        await fetch('/api/admin/waitlist', {
-          method: 'POST',
-          credentials: 'same-origin',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ action: 'logout' }),
-        });
-        dashView.hidden = true;
-        loginView.hidden = false;
+      $('copyBtn').addEventListener('click', async () => {
+        const list = picked();
+        try { await navigator.clipboard.writeText(list.map((r) => r.email).join(', ')); say(`Copied ${list.length} ${many(list.length, 'email')}. Paste them in Bcc so people can’t see each other.`); } catch { say('Your browser blocked copying. Use Download list instead.'); }
       });
-
-      tableBody.addEventListener('click', async (e) => {
-        if (!e.target.classList.contains('del-btn')) return;
-        const id = e.target.dataset.id;
-        if (!confirm('Remove this waitlist entry?')) return;
-        await fetch('/api/admin/waitlist?id=' + encodeURIComponent(id), {
-          method: 'DELETE',
-          credentials: 'same-origin',
-        });
-        await loadData();
-      });
-
-      document.getElementById('exportCsvBtn').addEventListener('click', () => {
-        const header = ['Name', 'Email', 'Role', 'AreaOrRoute', 'Joined'];
-        const lines = [header.join(',')].concat(
-          cachedRows.map((r) =>
-            [r.full_name, r.email, r.role, r.area_or_route || '', r.created_at]
-              .map((v) => '"' + String(v).replace(/"/g, '""') + '"')
-              .join(',')
-          )
-        );
-        const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-        const url = URL.createObjectURL(blob);
+      $('csvBtn').addEventListener('click', () => {
+        // a leading = + - @ would run as a formula in Excel
+        const cell = (v) => '"' + String(v || '').replace(/^[=+\-@\t\r]/, "'$&").replace(/"/g, '""') + '"';
+        const lines = [['Name', 'Type', 'Vehicle and route', 'Email', 'Joined']].concat(picked().map((r) => [r.full_name, r.role, r.area_or_route, r.email, r.created_at]));
         const a = document.createElement('a');
-        a.href = url;
-        a.download = 'komyut-waitlist-' + currentRole + '.csv';
-        a.click();
-        URL.revokeObjectURL(url);
+        a.href = URL.createObjectURL(new Blob(['\ufeff' + lines.map((l) => l.map(cell).join(',')).join('\n')], { type: 'text/csv' }));
+        a.download = 'komyut-' + (role ? role + 's' : 'waitlist') + '.csv';
+        a.click(); URL.revokeObjectURL(a.href);
       });
-
-      // Check existing HttpOnly session on load
-      loadData().then(() => {
-        loginView.hidden = true;
-        dashView.hidden = false;
-      }).catch(() => {});
+      load().catch((e) => { show(false); $('loginError').textContent = e.message; $('loginError').hidden = false; });
     })();
   </script>
 </body>

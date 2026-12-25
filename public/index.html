@@ -2,121 +2,184 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Komyut: join the waitlist for Lipa and Ibaan</title>
-  <meta name="description" content="Komyut shows the traffic in Lipa before you leave. Drivers and commuters in Lipa City and Ibaan can sign up for the early release. Drivers get in first.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Komyut: see the traffic in Lipa before you leave</title>
+  <meta name="description" content="Komyut shows live traffic and live jeepneys, tricycles and buses in Lipa City and Ibaan. Join the waitlist for the early release. Drivers get in first.">
+  <link rel="canonical" href="https://komyutlipa.vercel.app/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Komyut">
+  <meta property="og:url" content="https://komyutlipa.vercel.app/">
+  <meta property="og:title" content="See the traffic in Lipa before you leave">
+  <meta property="og:description" content="Join the Komyut waitlist. Early release for testing in Lipa and Ibaan. Drivers get in first.">
+  <meta property="og:image" content="https://komyutlipa.vercel.app/media/share.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-  <link rel="preload" href="/fonts/Gabarito-ExtraBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/fonts/Gabarito-ExtraBold.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/styles.css">
 </head>
 <body>
+  <a class="skip" href="#waitlist">Skip to the waitlist form</a>
+  <header class="top">
+    <div class="wrap top-in">
+      <a href="/" class="logo"><img src="/assets/komyut-logo.svg" alt="Komyut" width="706" height="276"></a>
+      <nav aria-label="Main">
+        <a href="#app">The app</a>
+        <a href="#drivers">For drivers</a>
+        <a href="#routes">Routes</a>
+        <a href="#questions">Questions</a>
+      </nav>
+      <a href="#waitlist" class="btn btn-navy btn-small">Join the waitlist</a>
+    </div>
+  </header>
+
   <main>
     <section class="hero">
-      <div class="container">
-        <h1 class="hero-title">Driver ka?<br>Una ka.</h1>
-        <p class="hero-lead">Komyut shows which roads are clear and which are jammed before you leave. We’re opening an early release for testing in Lipa and Ibaan, and drivers get in first.</p>
-        <div class="hero-actions">
-          <a href="#waitlist" class="btn btn-white" data-pick="driver">I’m a driver</a>
-          <a href="#waitlist" class="btn btn-line" data-pick="commuter">I’m a commuter</a>
+      <div class="wrap hero-in">
+        <div class="hero-text">
+          <h1>See the traffic in Lipa before you leave.</h1>
+          <p class="lead">Komyut is a live map of the roads, jeepneys, tricycles and buses in Lipa and Ibaan. Join the waitlist to test it early. Drivers get in first.</p>
+          <div class="actions">
+            <a href="#waitlist" class="btn btn-navy" data-pick="driver">Join as a driver</a>
+            <a href="#waitlist" class="btn btn-line" data-pick="commuter">Join as a commuter</a>
+          </div>
         </div>
-      </div>
-      <div class="road" aria-hidden="true"><img src="/assets/komyut-white.svg" alt="" class="road-jeep" width="706" height="276"></div>
-    </section>
-
-    <section class="routes">
-      <div class="container">
-        <h2 class="section-title">Ruta mo ba ’to?</h2>
-        <p class="section-copy">Komyut starts with these roads. Tap yours and we’ll put it in the form.</p>
-        <div class="boards" id="boards">
-          <button type="button" class="board">Redemptorist Lipa – Ibaan</button>
-          <button type="button" class="board">SM City Lipa – Robinsons Lipa</button>
-          <button type="button" class="board">Public Market – DLSL Marawoy</button>
-          <button type="button" class="board">SM City Lipa – Sabang / Big Ben</button>
-          <button type="button" class="board">Public Market – Tambo Exit</button>
-          <button type="button" class="board">SM City Lipa – STAR Tollway</button>
+        <div class="stage">
+          <figure class="phone">
+            <video id="demo" src="/media/screen.mp4" poster="/media/screen.webp" width="624" height="1350" muted playsinline loop aria-label="The Komyut map with jeepneys moving and roads turning green, yellow and red"></video>
+          </figure>
+          <button type="button" id="demoBtn" class="pause">Pause</button>
         </div>
       </div>
     </section>
 
-    <section id="waitlist" class="waitlist-section">
-      <div class="container waitlist-grid">
+    <section id="app" class="block">
+      <div class="wrap">
+        <h2>One map for the whole trip</h2>
+        <div class="trio">
+          <figure>
+            <img src="/media/traffic.webp" alt="Lipa map with one road red and marked Jammed, and others yellow" width="664" height="562" loading="lazy">
+            <figcaption><h3>Know which road is jammed</h3><p>Green is clear, yellow is slow, red is jammed. The colours come from vehicles moving on that road right now.</p></figcaption>
+          </figure>
+          <figure>
+            <div class="shot"><img src="/media/coming.webp" alt="A jeepney on the map heading toward the commuter’s stop" width="680" height="575" loading="lazy"><span class="tag" aria-hidden="true">Jeepney, about 4 min away</span></div>
+            <figcaption><h3>See your ride coming</h3><p>Pick where you are and follow a live jeepney, tricycle or bus, with an estimate of when it reaches you.</p></figcaption>
+          </figure>
+          <figure>
+            <img src="/media/friends.webp" alt="Three friends shown on their vehicles on the map" width="710" height="600" loading="lazy">
+            <figcaption><h3>Ride with friends</h3><p>Friends you’ve accepted can see your trip while you share it. Stop sharing and you’re off their map.</p></figcaption>
+          </figure>
+        </div>
+        <p class="note">Sample screens. Map data © OpenStreetMap contributors.</p>
+      </div>
+    </section>
+
+    <section id="drivers" class="drivers">
+      <div class="wrap">
+        <div class="drivers-in">
+          <h2>Driver ka?<br>Una ka.</h2>
+          <div>
+            <p class="lead">The map only works when drivers are on it, so drivers get the app before anyone else.</p>
+            <ul>
+              <li><strong>Avoid the jam.</strong> See which part of your route is stuck before you reach it.</li>
+              <li><strong>Be easy to find.</strong> Go live and passengers see you coming. Go offline and you’re off the map.</li>
+              <li><strong>Know where people wait.</strong> See roughly where nearby commuters are waiting, when they choose to share it.</li>
+            </ul>
+            <a href="#waitlist" class="btn btn-white" data-pick="driver">Join as a driver</a>
+          </div>
+        </div>
+        <div class="fleet">
+          <figure><img src="/media/jeepney.webp" alt="" width="640" height="384" loading="lazy"><figcaption>Jeepney</figcaption></figure>
+          <figure><img src="/media/tricycle.webp" alt="" width="640" height="384" loading="lazy"><figcaption>Tricycle</figcaption></figure>
+          <figure><img src="/media/bus.webp" alt="" width="640" height="384" loading="lazy"><figcaption>Bus</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="routes" class="block">
+      <div class="wrap">
+        <h2>Ruta mo ba ’to?</h2>
+        <p class="sub">Testing starts on these six routes. Choose yours and we’ll add it to your form.</p>
+        <div class="routes-in">
+          <svg class="map" viewBox="40 30 880 560" role="img" aria-label="Diagram of the six routes in Lipa and Ibaan">
+            <g fill="none" stroke-width="20" stroke-linecap="round" stroke-linejoin="round">
+              <path data-line="0" d="M210 510H750"/><path data-line="1" d="M480 130L360 250H200"/><path data-line="2" d="M480 370H830"/><path data-line="3" d="M480 130H830"/><path data-line="4" d="M480 370H200"/><path data-line="5" d="M480 130H140"/>
+            </g>
+            <g class="stops"><circle cx="140" cy="130" r="13"/><circle cx="830" cy="130" r="13"/><circle cx="200" cy="250" r="13"/><circle cx="830" cy="370" r="13"/><circle cx="200" cy="370" r="13"/><circle cx="210" cy="510" r="13"/><circle cx="750" cy="510" r="13"/><circle cx="480" cy="130" r="22"/><circle cx="480" cy="370" r="22"/></g>
+            <g class="names" text-anchor="middle"><text x="140" y="92">STAR Tollway</text><text x="805" y="92">Sabang / Big Ben</text><text x="200" y="296">Robinsons Lipa</text><text x="815" y="332">DLSL Marawoy</text><text x="200" y="416">Tambo Exit</text><text x="210" y="556">Redemptorist Lipa</text><text x="750" y="556">Ibaan</text><text class="hub" x="480" y="82">SM City Lipa</text><text class="hub" x="480" y="322">Public Market</text></g>
+          </svg>
+          <div class="boards" id="boards">
+            <button type="button">Redemptorist Lipa – Ibaan</button>
+            <button type="button">SM City Lipa – Robinsons Lipa</button>
+            <button type="button">Public Market – DLSL Marawoy</button>
+            <button type="button">SM City Lipa – Sabang / Big Ben</button>
+            <button type="button">Public Market – Tambo Exit</button>
+            <button type="button">SM City Lipa – STAR Tollway</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="waitlist" class="join">
+      <div class="wrap join-in">
         <div>
-          <h2 class="section-title">Interested? Sali na.</h2>
-          <p class="section-copy">Tell us who you are and where you ride. Signing up is free, and it helps us decide which roads to open first.</p>
-          <h3 class="next-title">What happens next</h3>
-          <ol class="next">
-            <li>We invite drivers first, because the map and the traffic come from drivers who are on the road.</li>
-            <li>Commuters on those roads follow once there are vehicles to see.</li>
-            <li>We email you how to get the app when it’s your turn.</li>
+          <h2>Join the waitlist</h2>
+          <p class="sub">It takes less than a minute and it’s free.</p>
+          <ol>
+            <li><strong>Drivers are invited first,</strong> route by route.</li>
+            <li><strong>Commuters on that route follow</strong> once there are vehicles on the map.</li>
+            <li><strong>You get an email</strong> with how to install the app when it’s your turn.</li>
           </ol>
         </div>
 
-        <form id="waitlistForm" class="waitlist-form" novalidate>
-          <fieldset class="field-group role-set">
-            <legend class="field-label">I’m joining as a</legend>
-            <div class="role-grid">
-              <label class="role-option">
-                <input type="radio" name="role" value="driver" checked>
-                <span class="role-card"><img src="/assets/komyut-driver.svg" alt="" width="706" height="276"><strong>Driver</strong><span>Jeepney, tricycle or bus. First in line.</span></span>
-              </label>
-              <label class="role-option">
-                <input type="radio" name="role" value="commuter">
-                <span class="role-card"><img src="/assets/komyut-logo.svg" alt="" width="706" height="276"><strong>Commuter</strong><span>Student, worker or anyone who rides.</span></span>
-              </label>
+        <form id="waitlistForm" novalidate>
+          <fieldset>
+            <legend>I’m a</legend>
+            <div class="roles">
+              <label class="role"><input type="radio" name="role" value="driver" checked><span><img src="/assets/komyut-driver.svg" alt="" width="706" height="276">Driver</span></label>
+              <label class="role"><input type="radio" name="role" value="commuter"><span><img src="/assets/komyut-logo.svg" alt="" width="706" height="276">Commuter</span></label>
             </div>
           </fieldset>
-
-          <div class="field-group">
-            <label for="fullName" class="field-label">Full name</label>
-            <input id="fullName" name="fullName" type="text" class="text-input" maxlength="80" autocomplete="name" required>
+          <fieldset id="vehicleSet">
+            <legend>I drive a</legend>
+            <div class="chips">
+              <label><input type="radio" name="vehicle" value="Jeepney" checked><span>Jeepney</span></label>
+              <label><input type="radio" name="vehicle" value="Tricycle"><span>Tricycle</span></label>
+              <label><input type="radio" name="vehicle" value="Bus"><span>Bus</span></label>
+            </div>
+          </fieldset>
+          <div class="field"><label for="fullName">Full name</label><input id="fullName" name="fullName" type="text" maxlength="80" autocomplete="name" required></div>
+          <div class="field"><label for="email">Email</label><input id="email" name="email" type="email" maxlength="140" autocomplete="email" required aria-describedby="emailHint"><p id="emailHint">We only use it for your invite.</p></div>
+          <div class="field"><label for="route" id="routeLabel">My route</label>
+            <select id="route" name="route"><option value="">Choose a route (optional)</option><option value="other">Another route</option></select>
           </div>
-
-          <div class="field-group">
-            <label for="email" class="field-label">Email</label>
-            <input id="email" name="email" type="email" class="text-input" maxlength="140" autocomplete="email" required aria-describedby="emailHint">
-            <p class="field-hint" id="emailHint">We only use it to send your invite.</p>
-          </div>
-
-          <div class="field-group">
-            <label for="areaOrRoute" id="areaLabel" class="field-label">Your vehicle and route (optional)</label>
-            <input id="areaOrRoute" name="areaOrRoute" type="text" class="text-input" maxlength="120" placeholder="Jeepney, SM City Lipa – Robinsons Lipa">
-          </div>
-
-          <button type="submit" id="submitBtn" class="btn btn-navy submit-btn">Join the waitlist</button>
-          <div id="formFeedback" class="form-feedback" role="status" aria-live="polite" hidden></div>
+          <div class="field" id="otherField" hidden><label for="otherRoute">Which route or barangay?</label><input id="otherRoute" name="otherRoute" type="text" maxlength="90"></div>
+          <button type="submit" id="submitBtn" class="btn btn-navy">Join the waitlist</button>
+          <p id="formFeedback" class="error" role="alert" hidden></p>
         </form>
       </div>
     </section>
 
-    <section class="inside">
-      <div class="container inside-grid">
+    <section id="questions" class="block">
+      <div class="wrap faq">
+        <h2>Questions</h2>
         <div>
-          <h2 class="section-title">For drivers</h2>
-          <ul>
-            <li><strong>See the jam first.</strong> Roads are coloured by how fast they’re really moving.</li>
-            <li><strong>Let passengers find you.</strong> Go live and your vehicle shows on the map. Go offline and it’s gone.</li>
-            <li><strong>See who’s waiting.</strong> Commuters within 1 km who choose to share show up as an approximate spot, never by name.</li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="section-title">For commuters</h2>
-          <ul>
-            <li><strong>Check before you leave.</strong> Know which roads are clear, slow or jammed.</li>
-            <li><strong>See your ride coming.</strong> Follow a live jeepney, tricycle or bus and get an estimated arrival time.</li>
-            <li><strong>Travel with friends.</strong> Share your trip only with friends you accept, only when you want to.</li>
-          </ul>
+          <details><summary>When can I use the app?</summary><p>We haven’t set a date yet. Drivers get their invite first, then commuters on the same routes. We’ll email you when it’s your turn.</p></details>
+          <details><summary>Which phones will it work on?</summary><p>The early release is for Android phones.</p></details>
+          <details><summary>Can I book a ride?</summary><p>No. Komyut isn’t a ride-hailing app. It shows public transport that’s already on the road, and you ride and pay the way you do now.</p></details>
+          <details><summary>Who can see where I am?</summary><p>Drivers appear on the map only while they’re live. Commuters share their location only if they choose to, and drivers see an approximate spot without a name. Only friends you’ve accepted can follow your trip.</p></details>
+          <details><summary>My route isn’t on the list. Should I still join?</summary><p>Yes. Choose “Another route” in the form and tell us which one. It helps us decide where to go next.</p></details>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div class="container footer-inner">
-      <img src="/assets/komyut-logo.svg" alt="Komyut" class="footer-logo" width="706" height="276">
-      <span>Lipa City and Ibaan, Batangas</span>
-    </div>
+  <footer>
+    <div class="road" aria-hidden="true"><img src="/assets/komyut-white.svg" alt="" width="706" height="276" loading="lazy"></div>
+    <div class="wrap foot"><span>Komyut, Lipa City and Ibaan, Batangas</span><a href="#waitlist">Join the waitlist</a></div>
   </footer>
-
   <script src="/app.js"></script>
 </body>
 </html>

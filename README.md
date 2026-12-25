@@ -1,9 +1,9 @@
 # Komyut waitlist
 
-Sign-up site for drivers and commuters in Lipa City and Ibaan who want the early release of Komyut. Drivers get in first. Vercel (static pages and functions) with PostgreSQL on Supabase.
+Sign-up site for drivers and commuters in Lipa City and Ibaan who want the early release of Komyut. Drivers get in first. Live at https://komyutlipa.vercel.app (the old sakaywaitlist.vercel.app also works). Vercel (static pages and functions) with PostgreSQL on Supabase.
 
 - `/` the call to action, the six routes and the form. `/?role=driver#waitlist` opens it with Driver chosen, for posters.
-- `/admin` totals, list and CSV, for the owner only (`ADMIN_PASSWORD`). Drivers are listed first.
+- `/admin` the owner’s page (`ADMIN_PASSWORD`): how many drivers and commuters, sign-ups by route, search, copy emails, download. Drivers are listed first.
 - An email can only join once.
 
 ## Deploy to Vercel
