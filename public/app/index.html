@@ -19,8 +19,8 @@
   <iframe id="map" src="/app/map" title="Map of Lipa and Ibaan"></iframe>
   <header>
     <button type="button" id="search" class="search"><img src="/app/komyut_mark.svg" alt=""><span><b id="where">Where are you?</b><small id="whereSub">Choose a place to see arrival times</small></span><img src="/app/ic_search.svg" alt=""></button>
-    <p class="demo">Demo: sample vehicles and traffic, not live</p>
     <p class="net" id="net" role="status" hidden></p>
+    <aside class="install" id="install" hidden><img src="/app/icon-180.png" alt=""><p><b>Add Komyut to your phone</b><small id="installHow"></small></p><button type="button" class="go" id="installGo" hidden>Install</button><button type="button" id="installNo" aria-label="Close"><img src="/app/ic_close.svg" alt=""></button></aside>
   </header>
   <div class="round">
     <button type="button" id="traffic" aria-pressed="true" aria-label="Show traffic"><img src="/app/ic_traffic_on.svg" alt=""></button>
@@ -28,22 +28,59 @@
   </div>
   <section class="sheet" id="sheet" aria-live="polite">
     <div id="home">
-      <button type="button" class="jam" id="jam"><i id="jamBar"></i><span><b id="jamText"></b><small id="jamSub"></small></span></button>
-      <div class="chips" id="chips"><button type="button" data-t="ALL">All</button><button type="button" data-t="JEEPNEY">Jeepneys</button><button type="button" data-t="TRICYCLE">Tricycles</button><button type="button" data-t="BUS">Buses</button></div>
-      <button type="button" class="second" id="openRoutes">Routes, fares and terminals</button>
-      <a class="join" href="/#waitlist">Join the waitlist for the real one</a>
+      <button type="button" class="jam" id="jam"><i id="jamBar"></i><span><b id="jamText">Connecting…</b><small id="jamSub"></small></span></button>
+      <div id="signedOut" hidden>
+        <p class="hint">See real rides in Lipa and Ibaan, how full they are and when they arrive.</p>
+        <button type="button" class="main" id="join">Create an account</button>
+        <button type="button" class="second" id="signIn">Sign in</button>
+      </div>
+      <div id="commuter" hidden>
+        <div class="chips" id="chips"><button type="button" data-t="ALL">All</button><button type="button" data-t="JEEPNEY">Jeepneys</button><button type="button" data-t="TRICYCLE">Tricycles</button><button type="button" data-t="BUS">Buses</button></div>
+        <label class="switch"><span><b>I’m waiting for a ride</b><small>Drivers within 1 km see roughly where, never who</small></span><input type="checkbox" role="switch" id="waiting"></label>
+      </div>
+      <div id="driver" hidden>
+        <p class="hint" id="driverHint"></p>
+        <div class="seats" id="counter" hidden>
+          <button type="button" id="less" aria-label="One passenger less">−</button>
+          <p><b id="count" aria-live="polite"></b><small id="countOf"></small></p>
+          <button type="button" id="more" aria-label="One passenger more">+</button>
+        </div>
+        <div class="two" id="quick" hidden><button type="button" class="second" id="empty">Empty</button><button type="button" class="second" id="full">Full</button></div>
+        <button type="button" class="main" id="live">Go live</button>
+      </div>
+      <nav class="tabs"><button type="button" id="openFriends" hidden>Friends</button><button type="button" id="openRoutes">Routes and fares</button><button type="button" id="openProfile" hidden>Profile<i id="badge" hidden></i></button></nav>
     </div>
     <div id="car" hidden>
       <div class="carTop"><img id="carPic" alt="" width="640" height="384"><span><b id="carName"></b><small id="carRoute"></small></span><button type="button" id="closeCar" aria-label="Close"><img src="/app/ic_close.svg" alt=""></button></div>
+      <p class="full"><b id="seatText"></b><small id="seatAge"></small></p>
+      <div class="bar" id="seatBar" aria-hidden="true"><i></i></div>
       <p class="eta" id="eta"></p>
-      <button type="button" class="main" id="follow">Follow this ride</button>
+      <div class="two"><button type="button" class="main" id="follow">Follow</button><button type="button" class="second" id="ride">I’m riding this</button></div>
     </div>
   </section>
-  <aside class="install" id="install" hidden><img src="/app/icon-180.png" alt=""><p><b>Add Komyut to your phone</b><small id="installHow"></small></p><button type="button" class="go" id="installGo" hidden>Install</button><button type="button" id="installNo" aria-label="Close"><img src="/app/ic_close.svg" alt=""></button></aside>
-  <dialog id="guide" class="tall"><div class="dTop"><h1>Routes and fares</h1><button type="button" id="closeGuide" aria-label="Close"><img src="/app/ic_close.svg" alt=""></button></div><p class="net" id="guideNet" hidden></p><div id="guideBody"></div></dialog>
-  <dialog id="places"><div class="dTop"><h1>Where are you?</h1><button type="button" id="closePlaces" aria-label="Close"><img src="/app/ic_close.svg" alt=""></button></div><div id="placeList"></div></dialog>
+  <dialog id="guide" class="tall"><div class="dTop"><h1>Routes and fares</h1><button type="button" data-close aria-label="Close"><img src="/app/ic_close.svg" alt=""></button></div><p class="net" id="guideNet" hidden></p><div id="guideBody"></div></dialog>
+  <dialog id="places"><div class="dTop"><h1>Where are you?</h1><button type="button" data-close aria-label="Close"><img src="/app/ic_close.svg" alt=""></button></div><div id="placeList"></div></dialog>
+  <dialog id="account" class="tall"><div class="dTop"><h1>Create an account</h1><button type="button" data-close aria-label="Close"><img src="/app/ic_close.svg" alt=""></button></div>
+    <form id="form">
+      <fieldset class="chips" id="roles"><legend class="sr">I am a</legend><label><input type="radio" name="role" value="COMMUTER" checked><span>Commuter</span></label><label><input type="radio" name="role" value="DRIVER"><span>Driver</span></label></fieldset>
+      <label class="new">Full name<input name="fullName" autocomplete="name" maxlength="120"></label>
+      <label>Email<input name="email" type="email" autocomplete="email" autocapitalize="none" required maxlength="150"></label>
+      <label>Password<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+      <label class="new drv">Plate number<input name="vehiclePlate" autocapitalize="characters" maxlength="15"></label>
+      <label class="new drv">Terminal or TODA<select name="terminal"></select></label>
+      <p class="err" id="formError" role="alert"></p>
+      <button class="main" id="formGo">Create account</button>
+      <button type="button" class="link" id="swap"></button>
+      <p class="hint new">Your location stays private until you turn sharing on. Komyut is still being tested.</p>
+    </form></dialog>
+  <dialog id="friends" class="tall"><div class="dTop"><h1>Friends</h1><button type="button" data-close aria-label="Close"><img src="/app/ic_close.svg" alt=""></button></div>
+    <label class="switch"><span><b>Share my location with friends</b><small>Only people you both added</small></span><input type="checkbox" role="switch" id="shareFriends"></label>
+    <form id="addFriend" class="row"><label>Friend’s email<input name="email" type="email" required autocapitalize="none"></label><button class="main">Add</button></form>
+    <p class="err" id="friendError" role="alert"></p><div id="friendList"></div></dialog>
+  <dialog id="profile" class="tall"><div class="dTop"><h1>Profile</h1><button type="button" data-close aria-label="Close"><img src="/app/ic_close.svg" alt=""></button></div>
+    <p id="who"></p><button type="button" class="second" id="signOut">Sign out</button><div id="admin" hidden><h2>Driver requests</h2><p class="hint">Only approve drivers you know. Approved drivers can go on the map.</p><div id="driverList"></div></div></dialog>
   <p id="toast" role="status" hidden></p>
-  <script src="/app/guide.js"></script>
   <script src="/app/app.js"></script>
+  <script src="/app/guide.js"></script>
 </body>
 </html>

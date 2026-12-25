@@ -5,7 +5,7 @@
   const el = (tag, text, ...kids) => { const e = document.createElement(tag); if (text) e.textContent = text; e.append(...kids); return e; };
   const peso = (n) => '₱' + n.toFixed(2);
 
-  function say(text) { for (const id of ['net', 'guideNet']) { $(id).textContent = text; $(id).hidden = !text; } }
+  function say(text) { delete $('net').dataset.tap; for (const id of ['net', 'guideNet']) { $(id).textContent = text; $(id).hidden = !text; } }
 
   let base = null;
   function draw() {
@@ -29,13 +29,15 @@
   const OFFLINE = 'Offline mode — showing saved routes & estimated schedules';
   let busy = false;
   async function refresh() {
-    if (!navigator.onLine) { say(OFFLINE); if (!$('guide').open && !$('places').open) $('guide').showModal(); return; }
+    if (!navigator.onLine) { say(OFFLINE); if (!document.querySelector('dialog[open]')) $('guide').showModal(); return; }
     if (busy) return;
     busy = true;
     say('');
     const slow = setTimeout(() => say('Server waking up… showing saved routes for now'), 4000);
     try {
       const { api } = await get('/api/config', 10000);
+      window.komyutApi = api;
+      if (api) window.dispatchEvent(new CustomEvent('komyut-api', { detail: api }));
       if (api) { // empty until the backend is hosted: the saved copy is then all there is
         const [routes, terminals] = await Promise.all([get(api + '/api/routes', 240000), get(api + '/api/terminals', 240000)]);
         store.set(KEY, { at: Date.now(), routes: routes.map((r) => ({ name: r.name.replace(' → ', ' – '), stops: r.stops.map((s) => s.name) })), terminals: terminals.map((t) => ({ name: t.name, area: t.areaName })) });
@@ -47,7 +49,7 @@
     } finally { busy = false; }
   }
 
-  $('openRoutes').onclick = () => $('guide').showModal(); $('closeGuide').onclick = () => $('guide').close();
+  $('openRoutes').onclick = () => $('guide').showModal();
   addEventListener('online', refresh); addEventListener('offline', refresh);
 
   // install banner
@@ -56,7 +58,7 @@
   if (!installed && !store.get('komyut-no-install')) {
     let ask;
     if (iphone) { $('installHow').textContent = 'Tap the Share button below, then Add to Home Screen. No Share button? Tap ••• first.'; $('install').hidden = false; }
-    addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ask = e; $('installHow').textContent = 'It opens like any other app.'; $('installGo').hidden = false; $('install').hidden = false; });
+    addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); if (store.get('komyut-no-install')) return; ask = e; $('installHow').textContent = 'It opens like any other app.'; $('installGo').hidden = false; $('install').hidden = false; });
     $('installGo').onclick = () => { ask?.prompt(); hide(); };
     $('installNo').onclick = () => { store.set('komyut-no-install', 1); hide(); };
     addEventListener('appinstalled', hide);

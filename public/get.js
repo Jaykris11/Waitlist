@@ -13,8 +13,8 @@ const LINKS = { android: '', iphone: '' };
 
   if (LINKS[phone]) return void button('Install Komyut', 'btn-white', LINKS[phone]);
   if (!phone) {
-    $('text').textContent = 'Open komyutlipa.vercel.app/get on your phone to install it, or try it here first.';
-    return void button('Try it here', 'btn-white', '/app');
+    $('text').textContent = 'Open komyutlipa.vercel.app/get on your phone to install it, or open it here.';
+    return void button('Open it here', 'btn-white', '/app');
   }
   // the browsers inside Messenger, Facebook, Instagram and TikTok cannot install anything
   if (/FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|BytedanceWebview/i.test(ua)) {
@@ -25,7 +25,7 @@ const LINKS = { android: '', iphone: '' };
   if (phone === 'iphone') {
     $('text').textContent = 'Put it on your iPhone in three taps:';
     steps([`Tap Share ${SHARE} in Safari. If you don’t see it, tap ••• first.`, 'Scroll down and tap Add to Home Screen.', 'Tap Add. Komyut is now with your other apps.']);
-    return void button('Try it first', 'btn-white', '/app');
+    return void button('Open it here', 'btn-white', '/app');
   }
   $('text').textContent = 'Tap Install and Komyut goes on your phone.';
   const manual = () => { $('text').textContent = 'Put it on your phone in three taps:'; steps(['Tap ⋮ at the top of Chrome.', 'Tap Add to Home screen.', 'Tap Install.']); };
@@ -33,6 +33,6 @@ const LINKS = { android: '', iphone: '' };
   addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ask = e; });
   addEventListener('appinstalled', () => { $('title').textContent = 'Installed.'; $('text').textContent = 'Komyut is with your other apps now.'; $('steps').hidden = true; });
   button('Install', 'btn-white', () => { if (ask) { ask.prompt(); ask = null; } else manual(); });
-  button('Try it first', 'btn-line', '/app');
+  button('Open it here', 'btn-line', '/app');
 })();
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js', { scope: '/app' }).catch(() => {});

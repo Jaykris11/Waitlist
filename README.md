@@ -17,7 +17,7 @@ Sign-up site for drivers and commuters in Lipa City and Ibaan who want the early
 ## Install page, web app and poster
 The QR code on `posters/install/*.png` opens `/get`. It gives iPhones the Add to Home Screen steps and Android an Install button. Both put the web app `/app` on the phone. When there is a store version, put its address at the top of `public/get.js`; printed posters stay valid.
 
-`/app` is a **demo**: real roads, made-up vehicles and traffic, and it says so on the map. `public/app/map.html` is a copy of the app's `komyut_map.html` with only the font addresses changed. Live data needs the backend to be hosted.
+`/app` is the real app: sign up, live map, driver mode with a passenger count, friends and driver approval. It talks to the backend in the Sakay repository. `public/app/map.html` is a copy of the app's `komyut_map.html` with only the font addresses changed.
 
 Without internet, `/app` shows `public/offline-data.json` (routes, estimated travel times, fares, terminals). Edit that file when fares change. Set `KOMYUT_API_URL` in Vercel to the backend's address and redeploy; the app then saves fresh routes and terminals from it.
 
